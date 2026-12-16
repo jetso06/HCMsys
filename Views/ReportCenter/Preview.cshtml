@@ -1,16 +1,31 @@
+@using System.Text.Json
+
 @{
     ViewData["Title"] = ViewBag.ReportName ?? "Report Preview";
     Layout = "_Layout";
+
     var configJson = (string)ViewBag.ConfigJson;
+    var reportId = (string)ViewBag.ReportId;
+
+    var serializedReportId = JsonSerializer.Serialize(reportId);
 }
 
 <style>
+
+    /* =========================================
+           REPORT CENTER PAGE
+        ========================================= */
+
     .rc-page {
         padding: 20px;
         width: 100%;
         max-width: none;
         box-sizing: border-box;
     }
+
+    /* =========================================
+           TOOLBAR
+        ========================================= */
 
     .rc-toolbar {
         display: flex;
@@ -44,6 +59,8 @@
         font-weight: 600;
         cursor: pointer;
         text-decoration: none;
+        display: inline-block;
+        transition: all .2s ease;
     }
 
         .rc-btn.secondary {
@@ -54,20 +71,40 @@
             background: #343a40;
         }
 
+        /* =========================================
+           VIBRANT TOOLBAR BUTTONS
+        ========================================= */
+
+        .rc-btn.print-btn {
+            background: linear-gradient(110deg, #7040DF, #4930B9);
+            box-shadow: 0 3px 8px rgba(89,54,190,.18);
+        }
+
+        .rc-btn.email-btn {
+            background: linear-gradient(110deg, #3185E8, #2456C7);
+            box-shadow: 0 3px 8px rgba(49,133,232,.18);
+        }
+
+        .rc-btn.save-btn {
+            background: linear-gradient(110deg, #12A889, #087D70);
+            box-shadow: 0 3px 8px rgba(18,168,137,.18);
+        }
+
         .rc-btn:hover {
-            filter: brightness(.95);
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .rc-btn:focus {
+            outline: none;
             color: #fff;
         }
 
-    .rc-select {
-        min-width: 145px;
-        height: 36px;
-        border: 1px solid #ced4da;
-        border-radius: 4px;
-        padding: 0 10px;
-        background: #fff;
-        color: #495057;
-    }
+    /* =========================================
+           REPORT PREVIEW
+        ========================================= */
 
     .rc-preview {
         background: #e9ecef;
@@ -99,12 +136,23 @@
         background: #fff;
     }
 
-    .rc-file-name {
+    /* =========================================
+           LOADING / ERROR
+        ========================================= */
+
+    .rc-loading {
+        text-align: center;
+        padding: 40px 15px;
         color: #626a75;
-        font-size: 12px;
+        font-size: 13px;
     }
 
+    /* =========================================
+           RESPONSIVE
+        ========================================= */
+
     @@media (max-width: 650px) {
+
         .rc-toolbar {
             align-items: flex-start;
         }
@@ -113,13 +161,29 @@
             width: 100%;
         }
 
-        .rc-select {
-            flex: 1;
-            min-width: 120px;
+            .rc-actions:last-child {
+                justify-content: flex-start;
+            }
+
+        .rc-paper {
+            padding: 10px;
+        }
+
+        .rc-preview {
+            padding: 10px;
+        }
+
+        .rc-pdf-viewer {
+            height: 800px;
         }
     }
 
+    /* =========================================
+           PRINT
+        ========================================= */
+
     @@media print {
+
         body * {
             visibility: hidden !important;
         }
@@ -145,78 +209,40 @@
     }
 </style>
 
+
 <div class="rc-page">
 
-    <!-- TOOLBAR -->
+    <!-- =====================================
+         REPORT TOOLBAR
+    ====================================== -->
+
     <div class="rc-toolbar">
 
-        <div class="rc-actions">
+        <!-- LEFT SIDE ACTIONS -->
 
-            <a class="rc-btn secondary"
-               href="@Url.Action("Index", "ReportCenter")">
-                <i class="fa fa-arrow-left"></i> Reports
-            </a>
-
-            <label class="rc-btn secondary"
-                   for="localReportFile"
-                   style="margin:0;">
-                <i class="fa fa-folder-open"></i> Select Local
-            </label>
-
-            <input id="localReportFile"
-                   type="file"
-                   accept=".pdf,.png,.jpg,.jpeg"
-                   hidden />
-
-            <button class="rc-btn secondary"
-                    type="button"
-                    id="sendEmailButton">
-                <i class="fa fa-envelope"></i> Send Email
-            </button>
-
+        <div class="rc-actions" id="rcLeftActions">
         </div>
 
-        <div class="rc-actions">
 
-            <label for="exportFormatSelect"
-                   style="font-size:12px;font-weight:600;margin:0;">
-                Save As
-            </label>
+        <!-- RIGHT SIDE ACTIONS -->
 
-            <select id="exportFormatSelect" class="rc-select"></select>
-
-            <button class="rc-btn"
-                    type="button"
-                    id="downloadReportButton">
-                <i class="fa fa-download"></i> Download
-            </button>
-
-            <label for="layoutSelect"
-                   style="font-size:12px;font-weight:600;margin:0;">
-                Select Layout
-            </label>
-
-            <select id="layoutSelect" class="rc-select"></select>
-
-            <button class="rc-btn dark"
-                    type="button"
-                    id="printButton">
-                <i class="fa fa-print"></i> Print
-            </button>
-
+        <div class="rc-actions" id="rcRightActions">
         </div>
 
     </div>
 
-    <!-- REPORT PREVIEW -->
+
+    <!-- =====================================
+         REPORT PREVIEW
+    ====================================== -->
+
     <div class="rc-preview">
 
         <div class="rc-paper" id="reportPaper">
 
             <iframe id="reportPdfViewer"
                     class="rc-pdf-viewer"
-                    title="Loan Request PDF Preview"
-                    src="@Url.Action("GenerateReport", "ReportCenter", new { headerId = 41, format = "PDF" })">
+                    title="Report Preview">
             </iframe>
 
         </div>
@@ -225,166 +251,275 @@
 
 </div>
 
+
 <script>
 
+    // ==========================================
     // REPORT CONFIGURATION
+    // ==========================================
+
     const reportCenterConfig = @Html.Raw(configJson);
 
-    // ----------------------------------
-    // LAYOUT DROPDOWN
-    // ----------------------------------
+    const currentReportId = @Html.Raw(serializedReportId);
 
-    const layoutSelect = document.getElementById("layoutSelect");
 
-    reportCenterConfig.page.layouts.forEach(layout => {
+    // ==========================================
+    // GET CURRENT REPORT
+    // ==========================================
 
-        const option = document.createElement("option");
+    const currentReport = reportCenterConfig.page.reports.find(
+        report => report.id === currentReportId
+    );
 
-        option.value = layout.value;
-        option.textContent = layout.label;
+    if (!currentReport) {
+        throw new Error("Report configuration not found.");
+    }
 
-        layoutSelect.appendChild(option);
 
-    });
+    // ==========================================
+    // REPORT ELEMENTS
+    // ==========================================
 
-    // ----------------------------------
-    // EXPORT FORMAT DROPDOWN
-    // ----------------------------------
+    const reportViewer =
+        document.getElementById("reportPdfViewer");
 
-    const exportFormatSelect =
-        document.getElementById("exportFormatSelect");
+    const leftActions =
+        document.getElementById("rcLeftActions");
 
-    reportCenterConfig.page.exportFormats.forEach(format => {
+    const rightActions =
+        document.getElementById("rcRightActions");
 
-        const option = document.createElement("option");
 
-        option.value = format.value;
-        option.textContent = format.label;
+    // ==========================================
+    // GENERATE REPORT URL
+    // ==========================================
 
-        exportFormatSelect.appendChild(option);
+    function getReportUrl(format, download = false) {
 
-    });
+        const url = new URL(
+            '@Url.Action("GenerateReport", "ReportCenter")',
+            window.location.origin
+        );
 
-    // Restore the format selected on Report Center page.
-    const savedFormat = sessionStorage.getItem("reportExportFormat");
+        url.searchParams.set("id", currentReport.id);
 
-    if (savedFormat) {
+        url.searchParams.set("format", format);
 
-        exportFormatSelect.value = savedFormat;
+        if (download) {
+            url.searchParams.set("download", "true");
+        }
+
+        return url.toString();
+    }
+
+
+    // ==========================================
+    // LOAD REPORT PREVIEW
+    // ==========================================
+
+    const previewFormat = currentReport.previewFormat;
+
+    if (!previewFormat) {
+        throw new Error("Preview format is not configured.");
+    }
+
+    reportViewer.src = getReportUrl(previewFormat);
+
+
+    // ==========================================
+    // CREATE TOOLBAR FROM JSON
+    // ==========================================
+
+    const toolbarActions =
+        reportCenterConfig.page.actions || [];
+
+
+    function createToolbar() {
+
+        leftActions.innerHTML = "";
+        rightActions.innerHTML = "";
+
+        toolbarActions
+            .filter(action => action.visible !== false)
+            .forEach(action => {
+
+                let button;
+
+                // Back uses a navigation link.
+                if (action.id === "Back") {
+
+                    button = document.createElement("a");
+
+                    button.href = action.url;
+
+                } else {
+
+                    button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.dataset.action = action.id;
+
+                    button.addEventListener("click", function() {
+
+                        handleToolbarAction(action.id);
+
+                    });
+
+                }
+
+                // Button styling from JSON.
+                button.className =
+                    `rc-btn ${action.style || ""}`;
+
+                // Button icon and label from JSON.
+                const icon = document.createElement("i");
+
+                icon.className = `fa ${action.icon || ""}`;
+
+                const label = document.createTextNode(
+                    " " + action.label
+                );
+
+                button.appendChild(icon);
+                button.appendChild(label);
+
+                // Position from JSON.
+                if (action.position === "left") {
+
+                    leftActions.appendChild(button);
+
+                } else {
+
+                    rightActions.appendChild(button);
+
+                }
+
+            });
 
     }
 
-    // ----------------------------------
-    // DOWNLOAD REPORT
-    // ----------------------------------
 
-    document.getElementById("downloadReportButton")
-        .addEventListener("click", function () {
+    // ==========================================
+    // TOOLBAR ACTION HANDLER
+    // ==========================================
 
-            const format = exportFormatSelect.value;
+    function handleToolbarAction(actionId) {
 
-            const supportedFormats = [
-                "PDF",
-                "EXCELOPENXML",
-                "WORDOPENXML"
-            ];
+        switch (actionId) {
 
-            if (!supportedFormats.includes(format)) {
+            // ----------------------------------
+            // DOWNLOAD
+            // ----------------------------------
 
-                alert("This export format is not supported yet.");
-                return;
+            
+            case "Download": {
 
+                // Read the format selected in Print Settings.
+                const savedFormat =
+                    sessionStorage.getItem("reportExportFormat");
+
+                const exportFormats =
+                    reportCenterConfig.page.exportFormats || [];
+
+                // Match selected format against JSON configuration.
+                const selectedFormat = exportFormats.find(item =>
+                    item.value.toLowerCase() === (savedFormat || "").toLowerCase() ||
+                    item.label.toLowerCase() === (savedFormat || "").toLowerCase()
+                );
+
+                // Use default format only if no valid selection exists.
+                const finalFormat = selectedFormat ||
+                    exportFormats.find(item =>
+                        item.value === currentReport.defaultExportFormat
+                    );
+
+                if (!finalFormat) {
+                    alert("Selected export format is not configured.");
+                    return;
+                }
+
+                // Download using the selected format.
+                window.location.href = getReportUrl(
+                    finalFormat.value,
+                    true
+                );
+
+                break;
             }
 
-            const url = new URL(
-                '@Url.Action("GenerateReport", "ReportCenter")',
-                window.location.origin
-            );
 
-            url.searchParams.set("headerId", "41");
-            url.searchParams.set("format", format);
-            url.searchParams.set("download", "true");
 
-            window.location.href = url.toString();
+            // ----------------------------------
+            // SEND EMAIL
+            // ----------------------------------
 
-        });
+            case "SendEmail": {
 
-    // ----------------------------------
-    // SELECT LOCAL REPORT
-    // ----------------------------------
+                alert(
+                    "Email delivery has not been connected yet. " +
+                    "We will implement it separately."
+                );
 
-    document.getElementById("localReportFile")
-        .addEventListener("change", function () {
-
-            const file = this.files && this.files[0];
-
-            if (!file) return;
-
-            const paper = document.getElementById("reportPaper");
-
-            const url = URL.createObjectURL(file);
-
-            if (file.type === "application/pdf") {
-
-                paper.innerHTML = `
-                        <iframe
-                            title="Local report preview"
-                            src="${url}"
-                            style="width:100%;height:1050px;border:0;">
-                        </iframe>
-                    `;
-
-            }
-            else if (file.type.startsWith("image/")) {
-
-                paper.innerHTML = `
-                        <img
-                            alt="Selected report"
-                            src="${url}"
-                            style="display:block;max-width:100%;height:auto;margin:auto;">
-                    `;
-
-            }
-            else {
-
-                URL.revokeObjectURL(url);
-
-                alert("This file type cannot be previewed here.");
-
+                break;
             }
 
-        });
 
-    // ----------------------------------
-    // PRINT REPORT
-    // ----------------------------------
+            // ----------------------------------
+            // PRINT
+            // ----------------------------------
 
-    document.getElementById("printButton")
-        .addEventListener("click", function () {
+            case "Print": {
 
-            const viewer = document.getElementById("reportPdfViewer");
+                if (reportViewer.contentWindow) {
 
-            if (viewer && viewer.contentWindow) {
+                    reportViewer.contentWindow.focus();
 
-                viewer.contentWindow.focus();
-                viewer.contentWindow.print();
+                    reportViewer.contentWindow.print();
 
+                }
+
+                break;
             }
 
-        });
 
-    // ----------------------------------
-    // SEND EMAIL
-    // ----------------------------------
+            // ----------------------------------
+            // UNKNOWN ACTION
+            // ----------------------------------
 
-    document.getElementById("sendEmailButton")
-        .addEventListener("click", function () {
+            default:
 
-            alert(
-                "Email delivery has not been connected yet. " +
-                "We will implement it separately."
-            );
+                console.warn(
+                    "Unknown toolbar action:",
+                    actionId
+                );
 
-        });
+                break;
+
+        }
+
+    }
+
+
+    // ==========================================
+    // INITIALIZE TOOLBAR
+    // ==========================================
+
+    createToolbar();
+
+
+    // ==========================================
+    // CLEANUP
+    // ==========================================
+
+    window.addEventListener("beforeunload", function() {
+
+        if (reportViewer.src.startsWith("blob:")) {
+
+            URL.revokeObjectURL(reportViewer.src);
+
+        }
+
+    });
 
 </script>

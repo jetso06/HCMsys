@@ -12,107 +12,207 @@ namespace HCMSys.Controllers
         private readonly IWebHostEnvironment _environment;
         private readonly IConfiguration _configuration;
 
+        private readonly string _configPath;
+
         public ReportCenterController(
             IWebHostEnvironment environment,
             IConfiguration configuration)
         {
             _environment = environment;
             _configuration = configuration;
+
+            _configPath = Path.Combine(
+                _environment.WebRootPath,
+                "ReportCenter",
+                "report-center.json");
         }
+
+        // ------------------------------------------
+        // LOAD REPORT CENTER CONFIGURATION
+        // ------------------------------------------
+
+        private async Task<JsonDocument?> LoadConfigAsync()
+        {
+            if (!System.IO.File.Exists(_configPath))
+                return null;
+
+            await using var stream = System.IO.File.OpenRead(_configPath);
+
+            return await JsonDocument.ParseAsync(stream);
+        }
+
+        private static JsonElement FindReport(
+            JsonElement root,
+            string id)
+        {
+            return root
+                .GetProperty("page")
+                .GetProperty("reports")
+                .EnumerateArray()
+                .FirstOrDefault(report =>
+                    string.Equals(
+                        report.GetProperty("id").GetString(),
+                        id,
+                        StringComparison.OrdinalIgnoreCase));
+        }
+
+        // ------------------------------------------
+        // REPORT CENTER INDEX
+        // ------------------------------------------
 
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var configPath = Path.Combine(
-                _environment.WebRootPath,
-                "ReportCenter",
-                "report-center.json");
+            using var document = await LoadConfigAsync();
 
-            if (!System.IO.File.Exists(configPath))
+            if (document == null)
                 return NotFound("Report Center configuration was not found.");
-
-            await using var stream = System.IO.File.OpenRead(configPath);
-            using var document = await JsonDocument.ParseAsync(stream);
 
             return View(document.RootElement.Clone());
         }
 
+        // ------------------------------------------
+        // REPORT PREVIEW
+        // ------------------------------------------
+
         [HttpGet]
         public async Task<IActionResult> Preview(string id)
         {
-            var configPath = Path.Combine(
-                _environment.WebRootPath,
-                "ReportCenter",
-                "report-center.json");
+            if (string.IsNullOrWhiteSpace(id))
+                return BadRequest("Report ID is required.");
 
-            if (!System.IO.File.Exists(configPath))
+            using var document = await LoadConfigAsync();
+
+            if (document == null)
                 return NotFound("Report Center configuration was not found.");
 
-            await using var stream = System.IO.File.OpenRead(configPath);
-            using var document = await JsonDocument.ParseAsync(stream);
-
-            var reports = document.RootElement
-                .GetProperty("page")
-                .GetProperty("reports");
-
-            var report = reports.EnumerateArray()
-                .FirstOrDefault(item =>
-                    string.Equals(
-                        item.GetProperty("id").GetString(),
-                        id,
-                        StringComparison.OrdinalIgnoreCase));
+            var report = FindReport(document.RootElement, id);
 
             if (report.ValueKind == JsonValueKind.Undefined)
                 return NotFound("The requested report is not configured.");
 
-            ViewBag.ReportId = id;
+            ViewBag.ReportId = report.GetProperty("id").GetString();
             ViewBag.ReportName = report.GetProperty("name").GetString();
             ViewBag.ConfigJson = document.RootElement.GetRawText();
 
             return View();
         }
 
+        // ------------------------------------------
+        // GENERATE REPORT
+        // ------------------------------------------
+
         [HttpGet]
         public async Task<IActionResult> GenerateReport(
-            int headerId = 41,
-            string format = "PDF",
+            string id,
+            string? format = null,
             bool download = false)
         {
-            // 1. Validate the requested export format.
-            var exportFormats = new Dictionary<string, (string ContentType, string Extension)>(
-                StringComparer.OrdinalIgnoreCase)
+            if (string.IsNullOrWhiteSpace(id))
+                return BadRequest("Report ID is required.");
+
+            using var document = await LoadConfigAsync();
+
+            if (document == null)
+                return NotFound("Report Center configuration was not found.");
+
+            var root = document.RootElement;
+            var reportConfig = FindReport(root, id);
+
+            if (reportConfig.ValueKind == JsonValueKind.Undefined)
+                return NotFound("The requested report is not configured.");
+
+            // 1. Read report settings from JSON.
+
+            var headerId = reportConfig.GetProperty("headerId").GetInt32();
+
+            var reportName = reportConfig.GetProperty("name").GetString()
+                             ?? "Report";
+
+            var settings = reportConfig.GetProperty("reportSettings");
+
+            var rdlcFile = settings.GetProperty("rdlcFile").GetString();
+
+            var storedProcedure = settings.GetProperty("storedProcedure").GetString();
+
+            var dataSetName = settings.GetProperty("dataSetName").GetString();
+
+            var parameterName = settings.GetProperty("parameterName").GetString();
+
+            var parameterValue = headerId.ToString();
+
+            var connectionName = settings.GetProperty("connectionStringName").GetString();
+
+            // 2. Validate the requested export format against JSON.
+
+            var selectedFormat = format;
+
+            if (string.IsNullOrWhiteSpace(selectedFormat))
             {
-                ["PDF"] = ("application/pdf", ".pdf"),
+                selectedFormat = reportConfig
+                    .GetProperty("defaultExportFormat")
+                    .GetString();
+            }
 
-                ["EXCELOPENXML"] = (
-                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    ".xlsx"),
+            var formats = root
+                .GetProperty("page")
+                .GetProperty("exportFormats");
 
-                ["WORDOPENXML"] = (
-                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                    ".docx")
-            };
+            var exportFormat = formats.EnumerateArray()
+                .FirstOrDefault(item =>
+                    string.Equals(
+                        item.GetProperty("value").GetString(),
+                        selectedFormat,
+                        StringComparison.OrdinalIgnoreCase));
 
-            if (!exportFormats.TryGetValue(format, out var export))
-                return BadRequest("This export format is not supported yet.");
+            if (exportFormat.ValueKind == JsonValueKind.Undefined)
+                return BadRequest("This export format is not configured.");
 
-            // 2. Get database connection from User Secrets.
+            var renderFormat = exportFormat.GetProperty("renderFormat").GetString();
+            var contentType = exportFormat.GetProperty("contentType").GetString();
+            var extension = exportFormat.GetProperty("extension").GetString();
+
+            if (string.IsNullOrWhiteSpace(renderFormat) ||
+                string.IsNullOrWhiteSpace(contentType) ||
+                string.IsNullOrWhiteSpace(extension))
+            {
+                return BadRequest("Export format configuration is incomplete.");
+            }
+
+            // 3. Get database connection.
+
             var connectionString =
-                _configuration.GetConnectionString("LoanRequestConnection");
+                _configuration.GetConnectionString(connectionName ?? "");
 
             if (string.IsNullOrWhiteSpace(connectionString))
-                return StatusCode(500, "Loan Request database connection is missing.");
+            {
+                return StatusCode(
+                    500,
+                    $"Database connection '{connectionName}' is missing.");
+            }
 
-            // 3. Locate the RDLC file.
-            var reportPath = Path.Combine(
+            // 4. Locate RDLC file.
+
+            if (string.IsNullOrWhiteSpace(rdlcFile) ||
+                !string.Equals(
+                    Path.GetFileName(rdlcFile),
+                    rdlcFile,
+                    StringComparison.Ordinal))
+            {
+                return BadRequest("Invalid RDLC filename configuration.");
+            }
+
+            var reportsDirectory = Path.Combine(
                 _environment.ContentRootPath,
-                "Reports",
-                "loan_request.rdlc");
+                "Reports");
+
+            var reportPath = Path.Combine(reportsDirectory, rdlcFile);
 
             if (!System.IO.File.Exists(reportPath))
-                return NotFound("Loan Request RDLC file was not found.");
+                return NotFound($"RDLC report '{rdlcFile}' was not found.");
 
-            // 4. Execute the stored procedure.
+            // 5. Execute stored procedure.
+
             var dataTable = new DataTable();
 
             await using (var connection = new SqlConnection(connectionString))
@@ -120,11 +220,13 @@ namespace HCMSys.Controllers
                 await connection.OpenAsync();
 
                 await using var command =
-                    new SqlCommand("dbo.sp_PrintLoanRequest", connection);
+                    new SqlCommand(storedProcedure, connection);
 
                 command.CommandType = CommandType.StoredProcedure;
 
-                command.Parameters.Add("@iHeaderId", SqlDbType.Int).Value = headerId;
+                command.Parameters.Add(
+                    "@iHeaderId",
+                    SqlDbType.Int).Value = headerId;
 
                 await using var reader = await command.ExecuteReaderAsync();
 
@@ -132,40 +234,53 @@ namespace HCMSys.Controllers
             }
 
             if (dataTable.Rows.Count == 0)
+            {
                 return NotFound(
-                    $"No Loan Request data found for Header ID {headerId}.");
+                    $"No {reportName} data found for Header ID {headerId}.");
+            }
 
-            // 5. Load the RDLC report.
+            // 6. Load RDLC report.
+
             var report = new LocalReport
             {
                 ReportPath = reportPath
             };
 
             report.DataSources.Add(
-                new ReportDataSource("DataSet1", dataTable));
+                new ReportDataSource(dataSetName!, dataTable));
 
-            // 6. Supply the report parameter.
+            // 7. Set report parameter.
+
             report.SetParameters(
-                new ReportParameter("iHeaderId", headerId.ToString()));
+                new ReportParameter(
+                    parameterName!,
+                    parameterValue));
 
-            // 7. Render in the requested format.
-            var fileBytes = report.Render(format);
+            // 8. Render requested format.
+
+            var fileBytes = report.Render(renderFormat);
+
+            var safeReportName = string.Concat(
+                reportName.Split(Path.GetInvalidFileNameChars()));
 
             var fileName =
-                $"LoanRequest_{headerId}{export.Extension}";
+                $"{safeReportName}_{headerId}{extension}";
 
-            // 8. Download Excel and Word, or when explicitly requested.
-            if (download || !format.Equals(
-                    "PDF", StringComparison.OrdinalIgnoreCase))
+            // 9. Download or display inline.
+
+            if (download ||
+                !string.Equals(
+                    renderFormat,
+                    "PDF",
+                    StringComparison.OrdinalIgnoreCase))
             {
                 return File(
                     fileBytes,
-                    export.ContentType,
+                    contentType,
                     fileName);
             }
 
-            // Display PDF inside the browser.
-            return File(fileBytes, export.ContentType);
+            return File(fileBytes, contentType);
         }
     }
 }

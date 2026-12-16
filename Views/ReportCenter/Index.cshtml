@@ -8,6 +8,7 @@
     var page = Model.GetProperty("page");
     var reports = page.GetProperty("reports").EnumerateArray().ToList();
     var formats = page.GetProperty("exportFormats").EnumerateArray().ToList();
+    var layouts = page.GetProperty("layouts").EnumerateArray().ToList();
 }
 
 <style>
@@ -77,6 +78,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-wrap: wrap;
     }
 
     .rc-select {
@@ -106,6 +108,242 @@
             color: #fff;
         }
 
+        .rc-btn.secondary {
+            background: #858795;
+        }
+
+        .rc-btn.dark {
+            background: #343a40;
+        }
+
+    /* PRINT MODAL */
+
+    
+    /* VIBRANT PRINT SETTINGS MODAL */
+
+    .rc-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(23, 16, 55, .58);
+        backdrop-filter: blur(4px);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+    }
+
+        .rc-modal-overlay.show {
+            display: flex;
+            animation: rcFadeIn .2s ease;
+        }
+
+    .rc-modal {
+        background: #fff;
+        width: 100%;
+        max-width: 480px;
+        border-radius: 12px;
+        box-shadow: 0 18px 55px rgba(35, 20, 90, .25);
+        overflow: hidden;
+        animation: rcModalIn .25s ease;
+    }
+
+    .rc-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        background: linear-gradient(115deg, #6428D9 0%, #3826A8 100%);
+        color: #fff;
+    }
+
+    .rc-modal-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .rc-modal-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: rgba(255,255,255,.17);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .rc-modal-header h5 {
+        margin: 0 0 4px;
+        font-size: 17px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .rc-modal-subtitle {
+        margin: 0;
+        font-size: 11px;
+        color: #DED5FF;
+    }
+
+    .rc-modal-close {
+        border: 0;
+        background: transparent;
+        font-size: 25px;
+        color: #fff;
+        cursor: pointer;
+        opacity: .85;
+    }
+
+        .rc-modal-close:hover {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+    .rc-modal-body {
+        padding: 24px;
+    }
+
+    .rc-modal-report {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #F5F1FF;
+        border: 1px solid #E9E0FF;
+        border-radius: 8px;
+        padding: 13px 15px;
+        margin-bottom: 22px;
+    }
+
+    .rc-modal-report-icon {
+        width: 38px;
+        height: 38px;
+        background: #E8DDFF;
+        color: #6236CF;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .rc-modal-report-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #39304F;
+        margin: 0 0 3px;
+    }
+
+    .rc-modal-report-description {
+        font-size: 11px;
+        color: #817991;
+        margin: 0;
+    }
+
+    .rc-modal-field {
+        margin-bottom: 20px;
+    }
+
+        .rc-modal-field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: #50466B;
+            margin-bottom: 8px;
+        }
+
+        .rc-modal-field select {
+            width: 100%;
+            height: 43px;
+            border: 1px solid #DAD3EF;
+            border-radius: 6px;
+            padding: 0 12px;
+            background: #fff;
+            color: #49415F;
+            font-size: 13px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            .rc-modal-field select:focus {
+                border-color: #7044DC;
+                box-shadow: 0 0 0 3px rgba(112,68,220,.12);
+            }
+
+    .rc-modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 17px 24px;
+        border-top: 1px solid #EEEAF5;
+        background: #FCFBFE;
+    }
+
+        .rc-modal-footer .rc-btn {
+            padding: 10px 18px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+    .rc-btn.modal-cancel {
+        background: #EEEAF6;
+        color: #625B76;
+    }
+
+        .rc-btn.modal-cancel:hover {
+            background: #E3DDF0;
+            color: #403653;
+        }
+
+    .rc-btn.modal-continue {
+        background: linear-gradient(110deg, #7040DF, #4930B9);
+        box-shadow: 0 3px 9px rgba(89,54,190,.2);
+    }
+
+        .rc-btn.modal-continue:hover {
+            box-shadow: 0 5px 14px rgba(89,54,190,.3);
+            transform: translateY(-1px);
+        }
+
+    @@keyframes rcFadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes rcModalIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px) scale(.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@media(max-width: 500px) {
+        .rc-modal-body {
+            padding: 18px;
+        }
+
+        .rc-modal-header {
+            padding: 17px 18px;
+        }
+
+        .rc-modal-footer {
+            padding: 14px 18px;
+        }
+    }
+
+
     @@media (max-width:650px) {
         .rc-item {
             align-items: flex-start;
@@ -124,6 +362,7 @@
 
 <div class="rc-page">
 
+    <!-- PAGE HEADER -->
     <div class="rc-toolbar">
         <h5 class="rc-title">
             <i class="fa fa-file-alt"></i>
@@ -131,6 +370,7 @@
         </h5>
     </div>
 
+    <!-- REPORT LIST -->
     <div class="rc-list">
 
         @foreach (var report in reports)
@@ -149,22 +389,13 @@
 
                 <div class="rc-actions">
 
-                    <select class="rc-select"
-                            id="format-@reportId"
-                            aria-label="Save @reportName as">
-
-                        @foreach (var format in formats)
-                        {
-                            <option value="@format.GetProperty("value").GetString()">
-                                @format.GetProperty("label").GetString()
-                            </option>
-                        }
-
-                    </select>
-
-                    <a class="rc-btn" href="@previewRoute">
-                        Open <i class="fa fa-arrow-right"></i>
-                    </a>
+                    <button type="button"
+                            class="rc-btn dark print-report-btn"
+                            data-report-id="@reportId"
+                            data-report-name="@reportName"
+                            data-preview-route="@previewRoute">
+                        <i class="fa fa-print"></i> Print
+                    </button>
 
                 </div>
 
@@ -175,29 +406,185 @@
 
 </div>
 
+<!-- PRINT SETTINGS MODAL -->
+<div class="rc-modal-overlay" id="printModal">
+
+    <div class="rc-modal">
+
+        <div class="rc-modal-header">
+
+            <div class="rc-modal-heading">
+
+                <div class="rc-modal-icon">
+                    <i class="fa fa-print"></i>
+                </div>
+
+                <div>
+                    <h5>Print Settings</h5>
+                    <p class="rc-modal-subtitle">
+                        Choose your report layout and file format
+                    </p>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="rc-modal-close"
+                    id="closePrintModal">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="rc-modal-body">
+
+            <div class="rc-modal-report">
+
+                <div class="rc-modal-report-icon">
+                    <i class="fa fa-file-alt"></i>
+                </div>
+
+                <div>
+                    <p class="rc-modal-report-name"
+                       id="selectedReportName">
+                        Loan Request
+                    </p>
+
+                    <p class="rc-modal-report-description">
+                        Select the preferred output settings.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="rc-modal-field">
+
+                <label for="printLayoutSelect">
+                    <i class="fa fa-layer-group"></i>
+                    SELECT LAYOUT
+                </label>
+
+                <select id="printLayoutSelect">
+
+                    @foreach (var layout in layouts)
+                    {
+                        <option value="@layout.GetProperty("value").GetString()">
+                            @layout.GetProperty("label").GetString()
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="rc-modal-field">
+
+                <label for="printFormatSelect">
+                    <i class="fa fa-file-export"></i>
+                    FILE TYPE
+                </label>
+
+                <select id="printFormatSelect">
+
+                    @foreach (var format in formats)
+                    {
+                        <option value="@format.GetProperty("value").GetString()">
+                            @format.GetProperty("label").GetString()
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="rc-modal-footer">
+
+            <button type="button"
+                    class="rc-btn modal-cancel"
+                    id="cancelPrintModal">
+                <i class="fa fa-times"></i> Cancel
+            </button>
+
+            <button type="button"
+                    class="rc-btn modal-continue"
+                    id="continuePrint">
+                Continue <i class="fa fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <script>
-    
-    
-    document.querySelectorAll(".rc-item").forEach(item => {
 
-        const formatSelect = item.querySelector(".rc-select");
+    let selectedPreviewRoute = "";
 
-        // Remember the selected format for the preview page.
-        formatSelect.addEventListener("change", function () {
-            sessionStorage.setItem("reportExportFormat", this.value);
-        });
+    const printModal = document.getElementById("printModal");
 
-        // Save the selected format before opening the report.
-        const openButton = item.querySelector(".rc-btn");
+    const selectedReportName =
+        document.getElementById("selectedReportName");
 
-        openButton.addEventListener("click", function () {
-            sessionStorage.setItem(
-                "reportExportFormat",
-                formatSelect.value
-            );
+    const printLayoutSelect =
+        document.getElementById("printLayoutSelect");
+
+    const printFormatSelect =
+        document.getElementById("printFormatSelect");
+
+    // OPEN PRINT MODAL
+    document.querySelectorAll(".print-report-btn").forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            selectedPreviewRoute = this.dataset.previewRoute;
+
+            selectedReportName.textContent =
+                "Report: " + this.dataset.reportName;
+
+            printModal.classList.add("show");
+
         });
 
     });
 
+    // CLOSE MODAL
+    function closePrintModal() {
+        printModal.classList.remove("show");
+    }
+
+    document.getElementById("closePrintModal")
+        .addEventListener("click", closePrintModal);
+
+    document.getElementById("cancelPrintModal")
+        .addEventListener("click", closePrintModal);
+
+    // CLOSE WHEN CLICKING OUTSIDE
+    printModal.addEventListener("click", function(event) {
+
+        if (event.target === printModal) {
+            closePrintModal();
+        }
+
+    });
+
+    // CONTINUE TO PREVIEW
+    document.getElementById("continuePrint")
+        .addEventListener("click", function() {
+
+            const selectedLayout = printLayoutSelect.value;
+            const selectedFormat = printFormatSelect.value;
+
+            // Remember the selected settings for the Preview page.
+            sessionStorage.setItem("reportLayout", selectedLayout);
+            sessionStorage.setItem("reportExportFormat", selectedFormat);
+
+            // Open the selected report preview.
+            window.location.href = selectedPreviewRoute;
+
+        });
 
 </script>

@@ -1,64 +1,116 @@
 {
   "page": {
     "title": "Report Center",
+
     "reports": [
       {
         "id": "LoanRequest",
         "name": "Loan Request",
         "description": "Loan Request Form",
-        "previewRoute": "/ReportCenter/Preview/LoanRequest"
+
+        "headerId": 41,
+
+        "defaultExportFormat": "PDF",
+        "previewFormat": "PDF",
+
+        "previewRoute": "/ReportCenter/Preview/LoanRequest",
+
+        "reportSettings": {
+          "rdlcFile": "loan_request.rdlc",
+          "storedProcedure": "dbo.sp_PrintLoanRequest",
+          "dataSetName": "DataSet1",
+          "parameterName": "iHeaderId",
+          "databaseParameterName": "@iHeaderId",
+          "connectionStringName": "LoanRequestConnection"
+        }
       }
     ],
+
     "exportFormats": [
       {
         "label": "PDF",
         "value": "PDF",
+        "renderFormat": "PDF",
+        "contentType": "application/pdf",
         "extension": ".pdf"
       },
       {
         "label": "Excel",
         "value": "EXCELOPENXML",
+        "renderFormat": "EXCELOPENXML",
+        "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "extension": ".xlsx"
       },
       {
         "label": "Word",
         "value": "WORDOPENXML",
+        "renderFormat": "WORDOPENXML",
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         "extension": ".docx"
       },
       {
         "label": "CSV",
         "value": "CSV",
+        "renderFormat": "CSV",
+        "contentType": "text/csv",
         "extension": ".csv"
       },
       {
         "label": "XML",
         "value": "XML",
+        "renderFormat": "XML",
+        "contentType": "application/xml",
         "extension": ".xml"
       },
       {
         "label": "Image",
         "value": "IMAGE",
+        "renderFormat": "IMAGE",
+        "contentType": "image/tiff",
         "extension": ".tif"
       }
     ],
+
     "layouts": [
       {
         "label": "Default",
         "value": "Default"
       }
     ],
+
     "actions": [
       {
-        "id": "SelectLocal",
-        "label": "Select Local"
+        "id": "Back",
+        "label": "Back",
+        "icon": "fa-arrow-left",
+        "position": "left",
+        "style": "secondary",
+        "visible": true,
+        "url": "/ReportCenter/Index"
+      },
+      {
+        "id": "Download",
+        "label": "Download",
+        "icon": "fa-download",
+        "position": "right",
+        "style": "save-btn",
+        "visible": true
       },
       {
         "id": "SendEmail",
-        "label": "Send Email"
+        "label": "Send Email",
+        "icon": "fa-envelope",
+        "position": "right",
+        "style": "email-btn",
+        "visible": true
       },
       {
         "id": "Print",
-        "label": "Print"
+        "label": "Print",
+        "icon": "fa-print",
+        "position": "right",
+        "style": "print-btn",
+        "visible": true
       }
     ]
   }
