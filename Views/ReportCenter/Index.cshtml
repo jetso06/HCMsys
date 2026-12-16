@@ -1,0 +1,203 @@
+@using System.Text.Json
+@model JsonElement
+
+@{
+    ViewData["Title"] = "Report Center";
+    Layout = "_Layout";
+
+    var page = Model.GetProperty("page");
+    var reports = page.GetProperty("reports").EnumerateArray().ToList();
+    var formats = page.GetProperty("exportFormats").EnumerateArray().ToList();
+}
+
+<style>
+    .rc-page {
+        padding: 20px;
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .rc-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fff;
+        border: 1px solid #e4e7ec;
+        border-radius: 5px;
+        padding: 14px 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        margin-bottom: 18px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .rc-title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        color: #343a40;
+        margin: 0;
+    }
+
+    .rc-list {
+        background: #fff;
+        border: 1px solid #e4e7ec;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .rc-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+        .rc-item:last-child {
+            border-bottom: 0;
+        }
+
+    .rc-name {
+        color: #343a40;
+        font-weight: 600;
+        margin: 0 0 4px;
+    }
+
+    .rc-description {
+        color: #7b8190;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .rc-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .rc-select {
+        min-width: 145px;
+        height: 36px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 0 10px;
+        background: #fff;
+        color: #495057;
+    }
+
+    .rc-btn {
+        border: 0;
+        border-radius: 4px;
+        padding: 9px 13px;
+        color: #fff;
+        background: #5274d9;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .rc-btn:hover {
+            filter: brightness(.95);
+            color: #fff;
+        }
+
+    @@media (max-width:650px) {
+        .rc-item {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .rc-actions {
+            width: 100%;
+        }
+
+        .rc-select {
+            flex: 1;
+        }
+    }
+</style>
+
+<div class="rc-page">
+
+    <div class="rc-toolbar">
+        <h5 class="rc-title">
+            <i class="fa fa-file-alt"></i>
+            @(page.GetProperty("title").GetString().ToUpperInvariant())
+        </h5>
+    </div>
+
+    <div class="rc-list">
+
+        @foreach (var report in reports)
+        {
+            var reportId = report.GetProperty("id").GetString();
+            var reportName = report.GetProperty("name").GetString();
+            var description = report.GetProperty("description").GetString();
+            var previewRoute = report.GetProperty("previewRoute").GetString();
+
+            <div class="rc-item">
+
+                <div>
+                    <p class="rc-name">@reportName</p>
+                    <p class="rc-description">@description</p>
+                </div>
+
+                <div class="rc-actions">
+
+                    <select class="rc-select"
+                            id="format-@reportId"
+                            aria-label="Save @reportName as">
+
+                        @foreach (var format in formats)
+                        {
+                            <option value="@format.GetProperty("value").GetString()">
+                                @format.GetProperty("label").GetString()
+                            </option>
+                        }
+
+                    </select>
+
+                    <a class="rc-btn" href="@previewRoute">
+                        Open <i class="fa fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    
+    
+    document.querySelectorAll(".rc-item").forEach(item => {
+
+        const formatSelect = item.querySelector(".rc-select");
+
+        // Remember the selected format for the preview page.
+        formatSelect.addEventListener("change", function () {
+            sessionStorage.setItem("reportExportFormat", this.value);
+        });
+
+        // Save the selected format before opening the report.
+        const openButton = item.querySelector(".rc-btn");
+
+        openButton.addEventListener("click", function () {
+            sessionStorage.setItem(
+                "reportExportFormat",
+                formatSelect.value
+            );
+        });
+
+    });
+
+
+</script>

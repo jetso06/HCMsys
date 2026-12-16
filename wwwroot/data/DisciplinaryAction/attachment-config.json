@@ -50,5 +50,30 @@
       "type": "dateToggle",
       "dateField": "expiryDate"
     }
-  ]
+  ],
+  "fileRestrictions": {
+    "enabled": true,
+    "fileTypes": [
+      {
+        "name": "PDF",
+        "extensions": [ ".pdf" ],
+        "maxSizeMB": 0.1
+      },
+      {
+        "name": "Word",
+        "extensions": [ ".doc", ".docx" ],
+        "maxSizeMB": 10
+      },
+      {
+        "name": "Excel",
+        "extensions": [ ".xls", ".xlsx", ".csv" ],
+        "maxSizeMB": 10
+      },
+      {
+        "name": "Images",
+        "extensions": [ ".jpg", ".jpeg", ".png" ],
+        "maxSizeMB": 3
+      }
+    ]
+  }
 }

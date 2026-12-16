@@ -271,7 +271,7 @@
     <div class="card shadow mb-3">
         <div class="card-header da-section-header">
             <h6 id="daAttachmentsTitle"></h6>
-
+            
             <button type="button"
                     class="btn btn-primary btn-sm"
                     id="daAddAttachmentButton">
@@ -291,7 +291,85 @@
             <small class="text-muted" id="daAttachmentsHelp"></small>
         </div>
     </div>
+    <!-- File Restrictions Modal -->
+    <div class="modal fade" id="daFileLimitsModal"
+         tabindex="-1" role="dialog"
+         aria-labelledby="daFileLimitsTitle"
+         aria-hidden="true">
 
+        <div class="modal-dialog modal-dialog-centered"
+             role="document">
+
+            <div class="modal-content da-file-modal">
+
+                <div class="modal-header da-file-modal-header">
+
+                    <div class="d-flex align-items-center">
+                        <div class="da-file-modal-icon">
+                            <i class="fas fa-file-shield"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="modal-title" id="daFileLimitsTitle">
+                                File Upload Restrictions
+                            </h5>
+                            <small>Supported formats and maximum file sizes</small>
+                        </div>
+                    </div>
+
+                    <button type="button" class="close text-white"
+                            data-dismiss="modal" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="daFileLimitError"
+                         class="da-file-limit-error"
+                         style="display:none;">
+                    </div>
+
+                    <p class="da-file-modal-description">
+                        Please ensure your attachment follows the
+                        permitted file formats and size limits.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="table da-file-limit-table">
+                            <thead>
+                                <tr>
+                                    <th>File Type</th>
+                                    <th>Allowed Extensions</th>
+                                    <th>Maximum Size</th>
+                                </tr>
+                            </thead>
+                            <tbody id="daFileLimitsBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="da-file-modal-note">
+                        <i class="fas fa-info-circle"></i>
+                        Files exceeding these limits or using unsupported
+                        formats cannot be selected.
+                    </div>
+
+                </div>
+
+                <div class="modal-footer da-file-modal-footer">
+                    <button type="button"
+                            class="btn da-file-modal-close"
+                            data-dismiss="modal">
+                        <i class="fas fa-times mr-1"></i>
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
 </div>
 
@@ -626,6 +704,163 @@
         justify-content: center;
         margin: 0 auto;
     }
+    /* =========================================
+   FILE RESTRICTIONS MODAL
+========================================= */
+
+.da-file-modal {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.da-file-modal-header {
+    background: linear-gradient(120deg, #7028e4, #4338ca, #312e81);
+    color: #fff;
+    padding: 18px 22px;
+    border-bottom: none;
+}
+
+.da-file-modal-header .modal-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.da-file-modal-header small {
+    color: rgba(255,255,255,.8);
+    font-size: .75rem;
+}
+
+.da-file-modal-header .close {
+    opacity: .9;
+    text-shadow: none;
+    font-size: 1.6rem;
+}
+
+.da-file-modal-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-right: 13px;
+    animation: daFilePulse 1.8s infinite;
+}
+
+@@keyframes daFilePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255,255,255,.25);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(255,255,255,0);
+    }
+}
+
+.da-file-modal-description {
+    color: #6e707e;
+    font-size: .85rem;
+    margin-bottom: 17px;
+}
+
+.da-file-limit-table {
+    margin-bottom: 15px;
+    border: 1px solid #e3e6f0;
+}
+
+.da-file-limit-table thead th {
+    background: #f0edff;
+    color: #5635bb;
+    border-color: #e3ddff;
+    font-size: .72rem;
+    font-weight: 800;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.da-file-limit-table tbody td {
+    color: #5a5c69;
+    font-size: .8rem;
+    vertical-align: middle;
+}
+
+.da-file-limit-table tbody tr:hover {
+    background: #f8f6ff;
+}
+
+.da-file-size-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #eee9ff;
+    color: #5936c2;
+    font-size: .75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.da-file-modal-note {
+    background: #f3f0ff;
+    border-left: 3px solid #7045dc;
+    color: #62528b;
+    padding: 11px 13px;
+    border-radius: 5px;
+    font-size: .77rem;
+}
+
+.da-file-modal-note i {
+    color: #7045dc;
+    margin-right: 5px;
+}
+
+.da-file-limit-error {
+    padding: 11px 13px;
+    background: #fff0f1;
+    border-left: 4px solid #dc3545;
+    border-radius: 5px;
+    color: #b02a37;
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.da-file-modal-footer {
+    border-top: 1px solid #e3e6f0;
+    padding: 12px 20px;
+}
+
+.da-file-modal-close {
+    background: linear-gradient(120deg, #7028e4, #4338ca);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 22px;
+    font-size: .8rem;
+    font-weight: 800;
+    min-width: 100px;
+}
+
+.da-file-modal-close:hover {
+    background: linear-gradient(120deg, #5b21b6, #3730a3);
+    color: #fff;
+}
+
+.da-file-limits-button {
+    background: linear-gradient(120deg, #7028e4, #4338ca);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+}
+
+.da-file-limits-button:hover {
+    background: linear-gradient(120deg, #5b21b6, #3730a3);
+    color: #fff;
+}
 </style>
 
 @section Scripts {
@@ -741,7 +976,83 @@ async function daLoadAttachments() {
     }
 }
 
+        function daValidateAttachmentFile(file) {
+            const restrictions = daAttachmentConfig?.fileRestrictions;
 
+            if (!restrictions || !restrictions.enabled) {
+                return { valid: true };
+            }
+
+            const extension = "." + file.name.split(".").pop().toLowerCase();
+
+            const fileType = restrictions.fileTypes.find(type =>
+                type.extensions.some(ext => ext.toLowerCase() === extension)
+            );
+
+            if (!fileType) {
+             const allowed = restrictions.fileTypes
+                    .flatMap(type => type.extensions)
+                    .join(", ");
+
+                return {
+                    valid: false,
+                    message: `Invalid file type. Allowed formats: ${allowed}`
+                };
+            }
+
+            const maxSizeBytes = fileType.maxSizeMB * 1024 * 1024;
+
+            if (file.size > maxSizeBytes) {
+                return {
+                    valid: false,
+                    message: `${fileType.name} file exceeds the maximum size of ${fileType.maxSizeMB} MB.`
+                };
+            }
+
+            return { valid: true };
+        }
+                // Populate and display file restriction modal.
+        function daShowFileLimits(errorMessage = "") {
+
+            const restrictions = daAttachmentConfig?.fileRestrictions;
+            const tableBody = document.getElementById("daFileLimitsBody");
+            const errorBox = document.getElementById("daFileLimitError");
+
+            tableBody.innerHTML = "";
+            errorBox.textContent = errorMessage;
+            errorBox.style.display = errorMessage ? "block" : "none";
+
+            if (!restrictions || !Array.isArray(restrictions.fileTypes)) {
+                tableBody.innerHTML =
+                    '<tr><td colspan="3" class="text-center text-muted">' +
+                    'No file restrictions configured.</td></tr>';
+            } else {
+
+                restrictions.fileTypes.forEach(type => {
+
+                    const row = document.createElement("tr");
+
+                    const nameCell = document.createElement("td");
+                    nameCell.textContent = type.name;
+
+                    const extensionsCell = document.createElement("td");
+                    extensionsCell.textContent = type.extensions.join(", ");
+
+                    const sizeCell = document.createElement("td");
+
+                    const badge = document.createElement("span");
+                    badge.className = "da-file-size-badge";
+                    badge.textContent = `${type.maxSizeMB} MB`;
+
+                    sizeCell.appendChild(badge);
+
+                    row.append(nameCell, extensionsCell, sizeCell);
+                    tableBody.appendChild(row);
+                });
+            }
+
+             $("#daFileLimitsModal").modal("show");
+        }
 function daAddAttachmentRow(item = {}) {
     if (!daAttachmentConfig) return;
 
@@ -799,7 +1110,8 @@ function daAddAttachmentRow(item = {}) {
 
             cell.appendChild(input);
 
-                } else if (type === "file") {
+                        } else if (type === "file") {
+
             const fileWrapper = document.createElement("div");
             fileWrapper.className = "da-file-wrapper";
 
@@ -807,32 +1119,75 @@ function daAddAttachmentRow(item = {}) {
             input.type = "file";
             input.className = `da-${field}-input`;
 
+            // Read permitted extensions from JSON.
+            const restrictions = daAttachmentConfig.fileRestrictions;
+
+            if (restrictions?.enabled) {
+                input.accept = restrictions.fileTypes
+                                .flatMap(type => type.extensions)
+                    .join(",");
+                        }
+
             const fileName = document.createElement("span");
             fileName.className = "da-file-name small text-muted";
             fileName.textContent = item[field] || "";
 
-            // First delete button: clear only the selected file.
-            const clearFileButton = document.createElement("button");
-            clearFileButton.type = "button";
-                    clearFileButton.className = "da-clear-file";
-        clearFileButton.title = "Remove selected file";
-        clearFileButton.innerHTML = '<i class="fas fa-trash"></i>';
+            // Validation error message.
+            const errorMessage = document.createElement("small");
+            errorMessage.className = "text-danger d-block da-file-error";
 
+            // Validate selected file.
             input.addEventListener("change", function () {
-                fileName.textContent = this.files.length
-                    ? this.files[0].name
-                    : "";
+
+                errorMessage.textContent = "";
+
+                if (!this.files || this.files.length === 0) {
+                return;
+            }
+
+                const file = this.files[0];
+
+            const validation = daValidateAttachmentFile(file);
+
+            if (!validation.valid) {
+
+                            daShowFileLimits(validation.message);
+
+                this.value = "";
+                fileName.textContent = "";
+                errorMessage.textContent = validation.message;
+
+                daSyncAttachments();
+                return;
+                }
+
+                fileName.textContent = file.name;
+
+                daSyncAttachments();
             });
 
+            // Clear selected file.
+            const clearFileButton = document.createElement("button");
+
+            clearFileButton.type = "button";
+            clearFileButton.className = "da-clear-file";
+            clearFileButton.title = "Remove selected file";
+            clearFileButton.innerHTML = '<i class="fas fa-trash"></i>';
+
             clearFileButton.addEventListener("click", function () {
+
                 input.value = "";
                 fileName.textContent = "";
+                errorMessage.textContent = "";
+
                 daSyncAttachments();
             });
 
             fileWrapper.append(input, clearFileButton);
-            cell.append(fileWrapper, fileName);
-        }else if (type === "dateToggle") {
+
+                    cell.append(fileWrapper, fileName, errorMessage);
+
+    } else if (type === "dateToggle") {
             const dateField = header.dateField;
             const wrapper = document.createElement("div");
 
@@ -883,7 +1238,6 @@ checkbox.addEventListener("change", () => {
         actionCell.appendChild(deleteRowButton);
         row.appendChild(actionCell);
 
-        body.appendChild(row);
 
     body.appendChild(row);
 
@@ -1012,8 +1366,10 @@ function daUpdateExpiryControls(row) {
             daLoadAttachments();
             daLoadFormLabels().catch(console.error);
 
-            document.getElementById("daAddAttachmentButton")
-            .addEventListener("click", () => daAddAttachmentRow());
+                    document.getElementById("daShowFileLimits")
+            .addEventListener("click", function () {
+                daShowFileLimits();
+            });
 
             function updateEmployeeDetails() {
                 const selected = employeeSelect.options[employeeSelect.selectedIndex];

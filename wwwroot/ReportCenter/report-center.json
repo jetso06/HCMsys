@@ -1,0 +1,65 @@
+{
+  "page": {
+    "title": "Report Center",
+    "reports": [
+      {
+        "id": "LoanRequest",
+        "name": "Loan Request",
+        "description": "Loan Request Form",
+        "previewRoute": "/ReportCenter/Preview/LoanRequest"
+      }
+    ],
+    "exportFormats": [
+      {
+        "label": "PDF",
+        "value": "PDF",
+        "extension": ".pdf"
+      },
+      {
+        "label": "Excel",
+        "value": "EXCELOPENXML",
+        "extension": ".xlsx"
+      },
+      {
+        "label": "Word",
+        "value": "WORDOPENXML",
+        "extension": ".docx"
+      },
+      {
+        "label": "CSV",
+        "value": "CSV",
+        "extension": ".csv"
+      },
+      {
+        "label": "XML",
+        "value": "XML",
+        "extension": ".xml"
+      },
+      {
+        "label": "Image",
+        "value": "IMAGE",
+        "extension": ".tif"
+      }
+    ],
+    "layouts": [
+      {
+        "label": "Default",
+        "value": "Default"
+      }
+    ],
+    "actions": [
+      {
+        "id": "SelectLocal",
+        "label": "Select Local"
+      },
+      {
+        "id": "SendEmail",
+        "label": "Send Email"
+      },
+      {
+        "id": "Print",
+        "label": "Print"
+      }
+    ]
+  }
+}

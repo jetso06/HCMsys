@@ -4,6 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>f41360ef-afbb-4cbe-a5c0-f37433348c3f</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -42,6 +43,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Reports\loan_request.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Reports\loan_request.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="Dapper" Version="2.1.79" />
@@ -70,6 +81,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="OfficeOpenXml.Core.ExcelPackage" Version="1.0.0" />
+    <PackageReference Include="ReportViewerCore.NETCore" Version="15.1.33" />
     <PackageReference Include="Rotativa.AspNetCore" Version="1.4.0" />
     <PackageReference Include="System.Data.OleDb" Version="9.0.10" />
   </ItemGroup>
