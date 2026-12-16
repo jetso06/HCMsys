@@ -57,7 +57,7 @@
       {
         "name": "PDF",
         "extensions": [ ".pdf" ],
-        "maxSizeMB": 0.1
+        "maxSizeMB": 5
       },
       {
         "name": "Word",
