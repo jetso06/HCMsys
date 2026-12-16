@@ -71,7 +71,7 @@
       },
       {
         "name": "Images",
-        "extensions": [ ".jpg", ".jpeg", ".png" ],
+        "extensions": [ ".jpg", ".jpeg", ".png", "bmp" ],
         "maxSizeMB": 3
       }
     ]
