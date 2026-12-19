@@ -1,31 +1,6 @@
 {
   "page": {
     "title": "Report Center",
-
-    "reports": [
-      {
-        "id": "LoanRequest",
-        "name": "Loan Request",
-        "description": "Loan Request Form",
-
-        "headerId": 41,
-
-        "defaultExportFormat": "PDF",
-        "previewFormat": "PDF",
-
-        "previewRoute": "/ReportCenter/Preview/LoanRequest",
-
-        "reportSettings": {
-          "rdlcFile": "loan_request.rdlc",
-          "storedProcedure": "dbo.sp_PrintLoanRequest",
-          "dataSetName": "DataSet1",
-          "parameterName": "iHeaderId",
-          "databaseParameterName": "@iHeaderId",
-          "connectionStringName": "LoanRequestConnection"
-        }
-      }
-    ],
-
     "exportFormats": [
       {
         "label": "PDF",
@@ -36,14 +11,14 @@
       },
       {
         "label": "Excel",
-        "value": "EXCELOPENXML",
+        "value": "Excel",
         "renderFormat": "EXCELOPENXML",
         "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "extension": ".xlsx"
       },
       {
         "label": "Word",
-        "value": "WORDOPENXML",
+        "value": "Word",
         "renderFormat": "WORDOPENXML",
         "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         "extension": ".docx"
@@ -64,13 +39,12 @@
       },
       {
         "label": "Image",
-        "value": "IMAGE",
+        "value": "Image",
         "renderFormat": "IMAGE",
         "contentType": "image/tiff",
-        "extension": ".tif"
+        "extension": ".tiff"
       }
     ],
-
     "layouts": [
       {
         "label": "Default",

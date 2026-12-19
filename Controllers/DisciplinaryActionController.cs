@@ -3,6 +3,11 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace HCMSys.Controllers
 {
@@ -38,6 +43,59 @@ namespace HCMSys.Controllers
 
         private string EmployeesPath =>
             DataPath("PatternAssignment", "employees.json");
+
+        private string AttachmentConfigPath =>
+            DataPath("DisciplinaryAction", "attachment-config.json");
+
+        private string AttachmentRootPath =>
+            Path.Combine(_environment.WebRootPath, "uploads", "disciplinary-action");
+
+        private (bool valid, string message) ValidateAttachment(IFormFile file)
+        {
+            if (!System.IO.File.Exists(AttachmentConfigPath))
+                return (false, "Attachment configuration was not found.");
+
+            using var document = JsonDocument.Parse(
+                System.IO.File.ReadAllText(AttachmentConfigPath));
+
+            var root = document.RootElement;
+            if (!root.TryGetProperty("fileRestrictions", out var restrictions) ||
+                !restrictions.TryGetProperty("enabled", out var enabled) ||
+                !enabled.GetBoolean())
+                return (true, "");
+
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+            if (!restrictions.TryGetProperty("fileTypes", out var fileTypes))
+                return (false, "No permitted file types are configured.");
+
+            foreach (var type in fileTypes.EnumerateArray())
+            {
+                var extensions = type.GetProperty("extensions");
+                var allowed = extensions.EnumerateArray()
+                    .Select(x => x.GetString()?.ToLowerInvariant())
+                    .Where(x => !string.IsNullOrWhiteSpace(x));
+
+                if (allowed.Contains(extension))
+                {
+                    var maxSizeMb = type.GetProperty("maxSizeMB").GetInt32();
+                    if (file.Length > maxSizeMb * 1024L * 1024L)
+                        return (false, $"{Path.GetFileName(file.FileName)} exceeds the {maxSizeMb} MB limit.");
+
+                    return (true, "");
+                }
+            }
+
+            return (false, $"File type {extension} is not permitted.");
+        }
+
+        private static string SafeFolderName(string value)
+        {
+            var invalid = Path.GetInvalidFileNameChars();
+            var safe = new string((value ?? "").Select(ch =>
+                invalid.Contains(ch) ? '_' : ch).ToArray());
+            return string.IsNullOrWhiteSpace(safe) ? "New" : safe;
+        }
 
         private DisciplinaryActionConfig ReadConfig()
         {
@@ -194,7 +252,7 @@ namespace HCMSys.Controllers
         // Save a new record or update an existing record.
         [HttpPost("Save")]
         [ValidateAntiForgeryToken]
-        public IActionResult Save(DisciplinaryActionViewModel model)
+        public async Task<IActionResult> Save(DisciplinaryActionViewModel model)
         {
             try
             {
@@ -213,6 +271,39 @@ namespace HCMSys.Controllers
                 input.Attachments = JsonSerializer.Deserialize<List<DisciplinaryActionAttachment>>(
                     input.AttachmentsJson ?? "[]", _jsonOptions)
                     ?? new List<DisciplinaryActionAttachment>();
+
+                // Save uploaded files and retain paths for previously saved files.
+                var uploadFolderName = SafeFolderName(input.DocumentNo);
+                var uploadFolder = Path.Combine(AttachmentRootPath, uploadFolderName);
+                Directory.CreateDirectory(uploadFolder);
+
+                for (var i = 0; i < input.Attachments.Count; i++)
+                {
+                    var attachment = input.Attachments[i];
+                    var uploadedFile = input.AttachmentFiles?
+                        .ElementAtOrDefault(i);
+
+                    if (uploadedFile == null || uploadedFile.Length == 0)
+                        continue;
+
+                    var validation = ValidateAttachment(uploadedFile);
+                    if (!validation.valid)
+                        throw new InvalidOperationException(validation.message);
+
+                    var originalName = Path.GetFileName(uploadedFile.FileName);
+                    var storedName = $"{Guid.NewGuid():N}_{originalName}";
+                    var physicalPath = Path.Combine(uploadFolder, storedName);
+
+                    await using (var stream = new FileStream(
+                        physicalPath, FileMode.CreateNew, FileAccess.Write))
+                    {
+                        await uploadedFile.CopyToAsync(stream);
+                    }
+
+                    attachment.FileName = originalName;
+                    attachment.FilePath =
+                        $"/uploads/disciplinary-action/{uploadFolderName}/{storedName}";
+                }
 
                 var store = ReadRecords();
 
@@ -401,13 +492,14 @@ namespace HCMSys.Controllers
         public List<DisciplinaryActionEmployee> Employees { get; set; } = new();
         public DisciplinaryActionInput Form { get; set; } = new();
     }
-   
+
     public class DisciplinaryActionAttachment
     {
         public bool Show { get; set; }
         public string AttachmentType { get; set; } = "";
         public string Remarks { get; set; } = "";
         public string FileName { get; set; } = "";
+        public string FilePath { get; set; } = "";
         public bool TrackExpiry { get; set; }
         public string RefNo { get; set; } = "";
         public bool IssueDateEnabled { get; set; }
@@ -435,6 +527,9 @@ namespace HCMSys.Controllers
         public string WarningComments { get; set; } = "";
         [JsonIgnore]
         public string AttachmentsJson { get; set; } = "[]";
+
+        [JsonIgnore]
+        public List<IFormFile> AttachmentFiles { get; set; } = new();
 
         public List<DisciplinaryActionAttachment> Attachments { get; set; } = new();
     }

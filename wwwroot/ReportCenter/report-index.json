@@ -1,0 +1,21 @@
+{
+  "page": {
+    "title": "Report Center",
+    "reports": [
+      {
+        "id": "LoanRequest",
+        "name": "Loan Request",
+        "description": "Loan Request Form",
+        "icon": "fa-file-invoice",
+        "previewRoute": "/ReportCenter/Preview?id=LoanRequest"
+      },
+      {
+        "id": "ServiceConnect",
+        "name": "Service Connect",
+        "description": "Service Certificate",
+        "icon": "fa-file-alt",
+        "previewRoute": "/ReportCenter/Preview?id=ServiceConnect"
+      }
+    ]
+  }
+}

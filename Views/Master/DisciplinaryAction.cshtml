@@ -1,4 +1,3 @@
-
 @model HCMSys.Controllers.DisciplinaryActionViewModel
 
 @{
@@ -83,7 +82,8 @@
         <div class="card-body">
             <form id="daForm"
                   action="@Url.Content("~/Master/DisciplinaryAction/Save")"
-                  method="post">
+                  method="post"
+                  enctype="multipart/form-data">
 
                 @Html.AntiForgeryToken()
 
@@ -377,6 +377,7 @@
     html {
         font-size: 14px;
     }
+
     .da-page {
         width: 100%;
         padding: 12px;
@@ -385,15 +386,15 @@
         font-size: 13px;
     }
 
-    .da-page .card {
-        border: 1px solid #e3e6f0;
-        border-radius: 5px;
-        background: #fff;
-    }
+        .da-page .card {
+            border: 1px solid #e3e6f0;
+            border-radius: 5px;
+            background: #fff;
+        }
 
-    .da-page .shadow {
-        box-shadow: 0 .15rem 1.25rem rgba(58, 59, 69, .10) !important;
-    }
+        .da-page .shadow {
+            box-shadow: 0 .15rem 1.25rem rgba(58, 59, 69, .10) !important;
+        }
 
     .da-header {
         display: flex;
@@ -414,9 +415,9 @@
         letter-spacing: .06em;
     }
 
-    .da-title > i {
-        color: #4e73df;
-    }
+        .da-title > i {
+            color: #4e73df;
+        }
 
     .da-module-badge {
         display: inline-block;
@@ -436,14 +437,14 @@
         gap: 5px;
     }
 
-    .da-actions .btn {
-        padding: 5px 9px;
-        line-height: 1.3;
-        border-radius: 4px;
-        font-size: .8rem;
-        font-weight: 700;
-        box-shadow: 0 .1rem .3rem rgba(0, 0, 0, .08);
-    }
+        .da-actions .btn {
+            padding: 5px 9px;
+            line-height: 1.3;
+            border-radius: 4px;
+            font-size: .8rem;
+            font-weight: 700;
+            box-shadow: 0 .1rem .3rem rgba(0, 0, 0, .08);
+        }
 
     .da-section-header {
         display: flex;
@@ -456,17 +457,17 @@
         border-bottom: 1px solid #e3e6f0;
     }
 
-    .da-section-header h6 {
-        margin: 0;
-        color: #4e73df;
-        font-size: .9rem;
-        font-weight: 800;
-    }
+        .da-section-header h6 {
+            margin: 0;
+            color: #4e73df;
+            font-size: .9rem;
+            font-weight: 800;
+        }
 
-    .da-section-header > span {
-        color: #858796;
-        font-size: .78rem;
-    }
+        .da-section-header > span {
+            color: #858796;
+            font-size: .78rem;
+        }
 
     .da-page .card-body {
         padding: 14px;
@@ -523,36 +524,36 @@
         vertical-align: middle;
     }
 
-.da-attachment-table {
-    min-width: 1250px;
-    margin-bottom: 0;
-}
+    .da-attachment-table {
+        min-width: 1250px;
+        margin-bottom: 0;
+    }
 
-.da-attachment-table thead th {
-    background: #4e73df;
-    color: #fff;
-    border-color: #3d5cbe;
-    font-size: .72rem;
-    text-transform: uppercase;
-    white-space: nowrap;
-    vertical-align: middle;
-}
+        .da-attachment-table thead th {
+            background: #4e73df;
+            color: #fff;
+            border-color: #3d5cbe;
+            font-size: .72rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
 
-.da-attachment-table tbody td {
-    font-size: .8rem;
-    vertical-align: middle;
-}
+        .da-attachment-table tbody td {
+            font-size: .8rem;
+            vertical-align: middle;
+        }
 
-.da-attachment-table .form-control {
-    min-width: 120px;
-    font-size: .8rem;
-}
+        .da-attachment-table .form-control {
+            min-width: 120px;
+            font-size: .8rem;
+        }
 
-.da-attachment-table input[type="file"] {
-    min-width: 190px;
-    max-width: 220px;
-    font-size: .75rem;
-}
+        .da-attachment-table input[type="file"] {
+            min-width: 190px;
+            max-width: 220px;
+            font-size: .75rem;
+        }
 
     /* File input and its delete button stay on one line */
     .da-file-wrapper {
@@ -588,25 +589,25 @@
         white-space: nowrap;
     }
 
-.da-attachment-table input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-}
+    .da-attachment-table input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
 
-.da-attachment-table .da-date-cell {
-    min-width: 180px;
-}
+    .da-attachment-table .da-date-cell {
+        min-width: 180px;
+    }
 
-.da-attachment-table .da-date-control {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
+    .da-attachment-table .da-date-control {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
 
-.da-attachment-table .da-date-control input[type="date"] {
-    min-width: 130px;
-}
+        .da-attachment-table .da-date-control input[type="date"] {
+            min-width: 130px;
+        }
 
     /* Attachment column: small red trash icon */
     .da-clear-file {
@@ -643,6 +644,7 @@
             background-color: #bb2d3b;
             color: #fff;
         }
+
     @@media (max-width: 768px) {
         .da-header {
             align-items: flex-start;
@@ -705,276 +707,276 @@
         margin: 0 auto;
     }
     /* =========================================
-   FILE RESTRICTIONS MODAL
-========================================= */
+       FILE RESTRICTIONS MODAL
+    ========================================= */
 
-.da-file-modal {
-    border: none;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
-}
-
-.da-file-modal-header {
-    background: linear-gradient(120deg, #7028e4, #4338ca, #312e81);
-    color: #fff;
-    padding: 18px 22px;
-    border-bottom: none;
-}
-
-.da-file-modal-header .modal-title {
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: .3px;
-}
-
-.da-file-modal-header small {
-    color: rgba(255,255,255,.8);
-    font-size: .75rem;
-}
-
-.da-file-modal-header .close {
-    opacity: .9;
-    text-shadow: none;
-    font-size: 1.6rem;
-}
-
-.da-file-modal-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 10px;
-    background: rgba(255,255,255,.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    margin-right: 13px;
-    animation: daFilePulse 1.8s infinite;
-}
-
-@@keyframes daFilePulse {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(255,255,255,.25);
+    .da-file-modal {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
     }
 
-    50% {
-        box-shadow: 0 0 0 8px rgba(255,255,255,0);
+    .da-file-modal-header {
+        background: linear-gradient(120deg, #7028e4, #4338ca, #312e81);
+        color: #fff;
+        padding: 18px 22px;
+        border-bottom: none;
     }
-}
 
-.da-file-modal-description {
-    color: #6e707e;
-    font-size: .85rem;
-    margin-bottom: 17px;
-}
+        .da-file-modal-header .modal-title {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
 
-.da-file-limit-table {
-    margin-bottom: 15px;
-    border: 1px solid #e3e6f0;
-}
+        .da-file-modal-header small {
+            color: rgba(255,255,255,.8);
+            font-size: .75rem;
+        }
 
-.da-file-limit-table thead th {
-    background: #f0edff;
-    color: #5635bb;
-    border-color: #e3ddff;
-    font-size: .72rem;
-    font-weight: 800;
-    white-space: nowrap;
-    text-transform: uppercase;
-}
+        .da-file-modal-header .close {
+            opacity: .9;
+            text-shadow: none;
+            font-size: 1.6rem;
+        }
 
-.da-file-limit-table tbody td {
-    color: #5a5c69;
-    font-size: .8rem;
-    vertical-align: middle;
-}
+    .da-file-modal-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 10px;
+        background: rgba(255,255,255,.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-right: 13px;
+        animation: daFilePulse 1.8s infinite;
+    }
 
-.da-file-limit-table tbody tr:hover {
-    background: #f8f6ff;
-}
+    @@keyframes daFilePulse {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(255,255,255,.25);
+        }
 
-.da-file-size-badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: #eee9ff;
-    color: #5936c2;
-    font-size: .75rem;
-    font-weight: 800;
-    white-space: nowrap;
-}
+        50% {
+            box-shadow: 0 0 0 8px rgba(255,255,255,0);
+        }
+    }
 
-.da-file-modal-note {
-    background: #f3f0ff;
-    border-left: 3px solid #7045dc;
-    color: #62528b;
-    padding: 11px 13px;
-    border-radius: 5px;
-    font-size: .77rem;
-}
+    .da-file-modal-description {
+        color: #6e707e;
+        font-size: .85rem;
+        margin-bottom: 17px;
+    }
 
-.da-file-modal-note i {
-    color: #7045dc;
-    margin-right: 5px;
-}
+    .da-file-limit-table {
+        margin-bottom: 15px;
+        border: 1px solid #e3e6f0;
+    }
 
-.da-file-limit-error {
-    padding: 11px 13px;
-    background: #fff0f1;
-    border-left: 4px solid #dc3545;
-    border-radius: 5px;
-    color: #b02a37;
-    font-size: .82rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
+        .da-file-limit-table thead th {
+            background: #f0edff;
+            color: #5635bb;
+            border-color: #e3ddff;
+            font-size: .72rem;
+            font-weight: 800;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
 
-.da-file-modal-footer {
-    border-top: 1px solid #e3e6f0;
-    padding: 12px 20px;
-}
+        .da-file-limit-table tbody td {
+            color: #5a5c69;
+            font-size: .8rem;
+            vertical-align: middle;
+        }
 
-.da-file-modal-close {
-    background: linear-gradient(120deg, #7028e4, #4338ca);
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    padding: 7px 22px;
-    font-size: .8rem;
-    font-weight: 800;
-    min-width: 100px;
-}
+        .da-file-limit-table tbody tr:hover {
+            background: #f8f6ff;
+        }
 
-.da-file-modal-close:hover {
-    background: linear-gradient(120deg, #5b21b6, #3730a3);
-    color: #fff;
-}
+    .da-file-size-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: #eee9ff;
+        color: #5936c2;
+        font-size: .75rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
 
-.da-file-limits-button {
-    background: linear-gradient(120deg, #7028e4, #4338ca);
-    color: #fff;
-    border: none;
-    font-weight: 700;
-}
+    .da-file-modal-note {
+        background: #f3f0ff;
+        border-left: 3px solid #7045dc;
+        color: #62528b;
+        padding: 11px 13px;
+        border-radius: 5px;
+        font-size: .77rem;
+    }
 
-.da-file-limits-button:hover {
-    background: linear-gradient(120deg, #5b21b6, #3730a3);
-    color: #fff;
-}
+        .da-file-modal-note i {
+            color: #7045dc;
+            margin-right: 5px;
+        }
+
+    .da-file-limit-error {
+        padding: 11px 13px;
+        background: #fff0f1;
+        border-left: 4px solid #dc3545;
+        border-radius: 5px;
+        color: #b02a37;
+        font-size: .82rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .da-file-modal-footer {
+        border-top: 1px solid #e3e6f0;
+        padding: 12px 20px;
+    }
+
+    .da-file-modal-close {
+        background: linear-gradient(120deg, #7028e4, #4338ca);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 7px 22px;
+        font-size: .8rem;
+        font-weight: 800;
+        min-width: 100px;
+    }
+
+        .da-file-modal-close:hover {
+            background: linear-gradient(120deg, #5b21b6, #3730a3);
+            color: #fff;
+        }
+
+    .da-file-limits-button {
+        background: linear-gradient(120deg, #7028e4, #4338ca);
+        color: #fff;
+        border: none;
+        font-weight: 700;
+    }
+
+        .da-file-limits-button:hover {
+            background: linear-gradient(120deg, #5b21b6, #3730a3);
+            color: #fff;
+        }
 </style>
 
 @section Scripts {
     <script>
         let daAttachmentCounter = 0;
-let daAttachmentConfig = null;
+        let daAttachmentConfig = null;
 
-async function daLoadAttachments() {
-    const head = document.getElementById("daAttachmentsHead");
-    const body = document.getElementById("daAttachmentsBody");
-    const hidden = document.getElementById("daAttachmentsJson");
+        async function daLoadAttachments() {
+            const head = document.getElementById("daAttachmentsHead");
+            const body = document.getElementById("daAttachmentsBody");
+            const hidden = document.getElementById("daAttachmentsJson");
 
-    try {
-        const configUrl =
-            '@Url.Content("~/data/DisciplinaryAction/attachment-config.json")';
+            try {
+                const configUrl =
+                    '@Url.Content("~/data/DisciplinaryAction/attachment-config.json")';
 
                 const response = await fetch(configUrl, {
-            cache: "no-store"
-        });
+                    cache: "no-store"
+                });
 
-        if (!response.ok) {
-            throw new Error("Unable to load attachment configuration.");
-        }
+                if (!response.ok) {
+                    throw new Error("Unable to load attachment configuration.");
+                }
 
                 daAttachmentConfig = await response.json();
 
-        if (!Array.isArray(daAttachmentConfig.headers) ||
-            daAttachmentConfig.headers.length === 0) {
-            throw new Error(
-                "attachment-config.json has no valid headers."
-            );
-        }
+                if (!Array.isArray(daAttachmentConfig.headers) ||
+                    daAttachmentConfig.headers.length === 0) {
+                    throw new Error(
+                        "attachment-config.json has no valid headers."
+                    );
+                }
 
-        const headers = daAttachmentConfig.headers;
+                const headers = daAttachmentConfig.headers;
 
-        head.innerHTML = "";
-        body.innerHTML = "";
+                head.innerHTML = "";
+                body.innerHTML = "";
 
-        const headerRow = document.createElement("tr");
+                const headerRow = document.createElement("tr");
 
-        headers.forEach(header => {
-            const th = document.createElement("th");
-            th.textContent = header.title;
-            headerRow.appendChild(th);
-        });
+                headers.forEach(header => {
+                    const th = document.createElement("th");
+                    th.textContent = header.title;
+                    headerRow.appendChild(th);
+                });
                 const actionHeader = document.createElement("th");
-        actionHeader.textContent = "Action";
-        headerRow.appendChild(actionHeader);
+                actionHeader.textContent = "Action";
+                headerRow.appendChild(actionHeader);
 
-        head.appendChild(headerRow);
+                head.appendChild(headerRow);
 
-        document.getElementById("daAttachmentsTitle").textContent =
-            "Attachments";
+                document.getElementById("daAttachmentsTitle").textContent =
+                    "Attachments";
 
-        document.getElementById("daAddAttachmentLabel").textContent =
-            "Add Attachment";
+                document.getElementById("daAddAttachmentLabel").textContent =
+                    "Add Attachment";
 
-        document.getElementById("daAttachmentsHelp").textContent =
-            "Add supporting documents and enter their details.";
+                document.getElementById("daAttachmentsHelp").textContent =
+                    "Add supporting documents and enter their details.";
 
-        let records = [];
+                let records = [];
 
-        try {
-            records = JSON.parse(hidden.value || "[]");
-        } catch {
-            records = [];
-        }
+                try {
+                    records = JSON.parse(hidden.value || "[]");
+                } catch {
+                    records = [];
+                }
 
-        daAttachmentCounter = 0;
+                daAttachmentCounter = 0;
 
-        if (records.length > 0) {
-            records.forEach(item => daAddAttachmentRow(item));
-        } else {
-            daAddAttachmentRow();
-        }
+                if (records.length > 0) {
+                    records.forEach(item => daAddAttachmentRow(item));
+                } else {
+                    daAddAttachmentRow();
+                }
 
-    } catch (error) {
-        console.error(error);
+            } catch (error) {
+                console.error(error);
 
-        head.innerHTML = "";
-        body.innerHTML = "";
+                head.innerHTML = "";
+                body.innerHTML = "";
 
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
 
                 cell.colSpan = Math.max(
-            (daAttachmentConfig?.headers?.length || 0) + 1,
-            1
-        );
-        cell.className = "text-center text-danger";
+                    (daAttachmentConfig?.headers?.length || 0) + 1,
+                    1
+                );
+                cell.className = "text-center text-danger";
                 cell.textContent =
-            error.message || "Unable to load attachment configuration.";
+                    error.message || "Unable to load attachment configuration.";
 
-        row.appendChild(cell);
+                row.appendChild(cell);
                 // ACTION column - delete button
-        const actionCell = document.createElement("td");
-        actionCell.className = "text-center align-middle";
+                const actionCell = document.createElement("td");
+                actionCell.className = "text-center align-middle";
 
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "btn btn-danger btn-sm";
-        removeButton.title = "Delete attachment";
-        removeButton.innerHTML = '<i class="fas fa-trash"></i>';
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "btn btn-danger btn-sm";
+                removeButton.title = "Delete attachment";
+                removeButton.innerHTML = '<i class="fas fa-trash"></i>';
 
-        removeButton.addEventListener("click", function () {
-            row.remove();
-            daSyncAttachments();
-        });
+                removeButton.addEventListener("click", function () {
+                    row.remove();
+                    daSyncAttachments();
+                });
 
-        actionCell.appendChild(removeButton);
-        row.appendChild(actionCell);
-        body.appendChild(row);
-    }
-}
+                actionCell.appendChild(removeButton);
+                row.appendChild(actionCell);
+                body.appendChild(row);
+            }
+        }
 
         function daValidateAttachmentFile(file) {
             const restrictions = daAttachmentConfig?.fileRestrictions;
@@ -990,7 +992,7 @@ async function daLoadAttachments() {
             );
 
             if (!fileType) {
-             const allowed = restrictions.fileTypes
+                const allowed = restrictions.fileTypes
                     .flatMap(type => type.extensions)
                     .join(", ");
 
@@ -1011,7 +1013,7 @@ async function daLoadAttachments() {
 
             return { valid: true };
         }
-                // Populate and display file restriction modal.
+        // Populate and display file restriction modal.
         function daShowFileLimits(errorMessage = "") {
 
             const restrictions = daAttachmentConfig?.fileRestrictions;
@@ -1051,219 +1053,233 @@ async function daLoadAttachments() {
                 });
             }
 
-             $("#daFileLimitsModal").modal("show");
+            $("#daFileLimitsModal").modal("show");
         }
-function daAddAttachmentRow(item = {}) {
-    if (!daAttachmentConfig) return;
+        function daAddAttachmentRow(item = {}) {
+            if (!daAttachmentConfig) return;
 
-    const body = document.getElementById("daAttachmentsBody");
-    const row = document.createElement("tr");
+            const body = document.getElementById("daAttachmentsBody");
+            const row = document.createElement("tr");
 
-    row.dataset.rowId = daAttachmentCounter++;
+            row.dataset.rowId = daAttachmentCounter++;
 
-    (daAttachmentConfig.headers || []).forEach(header => {
-        const cell = document.createElement("td");
-        const field = header.field;
-        const type = header.type;
+            (daAttachmentConfig.headers || []).forEach(header => {
+                const cell = document.createElement("td");
+                const field = header.field;
+                const type = header.type;
 
                 if (type === "show") {
-            const showButton = document.createElement("button");
+                    const showButton = document.createElement("button");
 
-            showButton.type = "button";
-            showButton.className = "btn btn-info btn-sm da-show";
-            showButton.innerHTML = '<i class="fas fa-eye"></i> Show';
-            showButton.dataset.shown = item[field] === true ? "true" : "false";
+                    showButton.type = "button";
+                    showButton.className = "btn btn-info btn-sm da-show";
+                    showButton.innerHTML = '<i class="fas fa-eye"></i> Show';
+                    showButton.dataset.shown = item[field] === true ? "true" : "false";
 
-            showButton.addEventListener("click", function () {
-                const isShown = this.dataset.shown === "true";
-                this.dataset.shown = isShown ? "false" : "true";
-            });
+                    showButton.addEventListener("click", function () {
+                        const fileInput = row.querySelector(".da-fileName-input");
+                        const selectedFile = fileInput?.files?.[0];
+                        const savedPath = row.dataset.filePath || "";
 
-            cell.className = "text-center";
-            cell.appendChild(showButton);
-        } else if (type === "select") {
-            const select = document.createElement("select");
+                        if (selectedFile) {
+                            const previewUrl = URL.createObjectURL(selectedFile);
+                            window.open(previewUrl, "_blank", "noopener");
+                            setTimeout(() => URL.revokeObjectURL(previewUrl), 60000);
+                        } else if (savedPath) {
+                            window.open(savedPath, "_blank", "noopener");
+                        } else {
+                            alert("Please select or save an attachment file first.");
+                        }
+                    });
 
-            select.className = `form-control da-${field}`;
+                    cell.className = "text-center";
+                    cell.appendChild(showButton);
+                } else if (type === "select") {
+                    const select = document.createElement("select");
 
-            const placeholder = document.createElement("option");
-            placeholder.value = "";
-            placeholder.textContent = "-- Select --";
-            select.appendChild(placeholder);
+                    select.className = `form-control da-${field}`;
 
-            (header.options || []).forEach(optionValue => {
-                const option = document.createElement("option");
-                option.value = optionValue;
-                option.textContent = optionValue;
-                select.appendChild(option);
-            });
+                    const placeholder = document.createElement("option");
+                    placeholder.value = "";
+                    placeholder.textContent = "-- Select --";
+                    select.appendChild(placeholder);
 
-            select.value = item[field] || "";
-            cell.appendChild(select);
+                    (header.options || []).forEach(optionValue => {
+                        const option = document.createElement("option");
+                        option.value = optionValue;
+                        option.textContent = optionValue;
+                        select.appendChild(option);
+                    });
 
-        } else if (type === "text") {
-            const input = document.createElement("input");
+                    select.value = item[field] || "";
+                    cell.appendChild(select);
 
-            input.type = "text";
-            input.className = `form-control da-${field}`;
-            input.value = item[field] || "";
+                } else if (type === "text") {
+                    const input = document.createElement("input");
 
-            cell.appendChild(input);
+                    input.type = "text";
+                    input.className = `form-control da-${field}`;
+                    input.value = item[field] || "";
 
-                        } else if (type === "file") {
+                    cell.appendChild(input);
 
-            const fileWrapper = document.createElement("div");
-            fileWrapper.className = "da-file-wrapper";
+                } else if (type === "file") {
 
-            const input = document.createElement("input");
-            input.type = "file";
-            input.className = `da-${field}-input`;
+                    const fileWrapper = document.createElement("div");
+                    fileWrapper.className = "da-file-wrapper";
 
-            // Read permitted extensions from JSON.
-            const restrictions = daAttachmentConfig.fileRestrictions;
+                    const input = document.createElement("input");
+                    input.type = "file";
+                    input.className = `da-${field}-input`;
+                    input.name = `Form.AttachmentFiles[${document.querySelectorAll("#daAttachmentsBody tr").length}]`;
 
-            if (restrictions?.enabled) {
-                input.accept = restrictions.fileTypes
-                                .flatMap(type => type.extensions)
-                    .join(",");
+                    // Read permitted extensions from JSON.
+                    const restrictions = daAttachmentConfig.fileRestrictions;
+
+                    if (restrictions?.enabled) {
+                        input.accept = restrictions.fileTypes
+                            .flatMap(type => type.extensions)
+                            .join(",");
+                    }
+
+                    const fileName = document.createElement("span");
+                    fileName.className = "da-file-name small text-muted";
+                    fileName.textContent = item[field] || "";
+                    row.dataset.filePath = item.filePath || "";
+
+                    // Validation error message.
+                    const errorMessage = document.createElement("small");
+                    errorMessage.className = "text-danger d-block da-file-error";
+
+                    // Validate selected file.
+                    input.addEventListener("change", function () {
+
+                        errorMessage.textContent = "";
+
+                        if (!this.files || this.files.length === 0) {
+                            return;
                         }
 
-            const fileName = document.createElement("span");
-            fileName.className = "da-file-name small text-muted";
-            fileName.textContent = item[field] || "";
+                        const file = this.files[0];
 
-            // Validation error message.
-            const errorMessage = document.createElement("small");
-            errorMessage.className = "text-danger d-block da-file-error";
+                        const validation = daValidateAttachmentFile(file);
 
-            // Validate selected file.
-            input.addEventListener("change", function () {
-
-                errorMessage.textContent = "";
-
-                if (!this.files || this.files.length === 0) {
-                return;
-            }
-
-                const file = this.files[0];
-
-            const validation = daValidateAttachmentFile(file);
-
-            if (!validation.valid) {
+                        if (!validation.valid) {
 
                             daShowFileLimits(validation.message);
 
-                this.value = "";
-                fileName.textContent = "";
-                errorMessage.textContent = validation.message;
+                            this.value = "";
+                            fileName.textContent = "";
+                            errorMessage.textContent = validation.message;
 
-                daSyncAttachments();
-                return;
-                }
+                            daSyncAttachments();
+                            return;
+                        }
 
-                fileName.textContent = file.name;
+                        fileName.textContent = file.name;
 
-                daSyncAttachments();
-            });
+                        daSyncAttachments();
+                    });
 
-            // Clear selected file.
-            const clearFileButton = document.createElement("button");
+                    // Clear selected file.
+                    const clearFileButton = document.createElement("button");
 
-            clearFileButton.type = "button";
-            clearFileButton.className = "da-clear-file";
-            clearFileButton.title = "Remove selected file";
-            clearFileButton.innerHTML = '<i class="fas fa-trash"></i>';
+                    clearFileButton.type = "button";
+                    clearFileButton.className = "da-clear-file";
+                    clearFileButton.title = "Remove selected file";
+                    clearFileButton.innerHTML = '<i class="fas fa-trash"></i>';
 
-            clearFileButton.addEventListener("click", function () {
+                    clearFileButton.addEventListener("click", function () {
 
-                input.value = "";
-                fileName.textContent = "";
-                errorMessage.textContent = "";
+                        input.value = "";
+                        fileName.textContent = "";
+                        errorMessage.textContent = "";
+                        row.dataset.filePath = "";
 
-                daSyncAttachments();
-            });
+                        daSyncAttachments();
+                    });
 
-            fileWrapper.append(input, clearFileButton);
+                    fileWrapper.append(input, clearFileButton);
 
                     cell.append(fileWrapper, fileName, errorMessage);
 
-    } else if (type === "dateToggle") {
-            const dateField = header.dateField;
-            const wrapper = document.createElement("div");
+                } else if (type === "dateToggle") {
+                    const dateField = header.dateField;
+                    const wrapper = document.createElement("div");
 
-            wrapper.className = "da-date-control";
+                    wrapper.className = "da-date-control";
 
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.className = `da-${field}`;
-            checkbox.checked = item[field] === true;
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.className = `da-${field}`;
+                    checkbox.checked = item[field] === true;
 
-            const date = document.createElement("input");
-            date.type = "date";
-            date.className = `form-control da-${dateField}`;
-            date.value = item[dateField] || "";
-date.disabled = !checkbox.checked;
+                    const date = document.createElement("input");
+                    date.type = "date";
+                    date.className = `form-control da-${dateField}`;
+                    date.value = item[dateField] || "";
+                    date.disabled = !checkbox.checked;
 
-checkbox.addEventListener("change", () => {
-                date.disabled = !checkbox.checked;
+                    checkbox.addEventListener("change", () => {
+                        date.disabled = !checkbox.checked;
 
-                if (!checkbox.checked) {
-                    date.value = "";
+                        if (!checkbox.checked) {
+                            date.value = "";
+                        }
+                    });
+
+                    wrapper.append(checkbox, date);
+                    cell.className = "da-date-cell";
+                    cell.appendChild(wrapper);
                 }
+
+                row.appendChild(cell);
             });
 
-            wrapper.append(checkbox, date);
-            cell.className = "da-date-cell";
-            cell.appendChild(wrapper);
+            // Second delete button: delete the entire attachment row.
+            const actionCell = document.createElement("td");
+            actionCell.className = "text-center align-middle";
+
+            const deleteRowButton = document.createElement("button");
+            deleteRowButton.type = "button";
+            deleteRowButton.className = "btn btn-danger btn-sm da-delete-row";
+            deleteRowButton.title = "Delete attachment row";
+            deleteRowButton.innerHTML = '<i class="fas fa-trash"></i>';
+
+            deleteRowButton.addEventListener("click", function () {
+                row.remove();
+                daSyncAttachments();
+            });
+
+            actionCell.appendChild(deleteRowButton);
+            row.appendChild(actionCell);
+
+
+            body.appendChild(row);
+
+            daUpdateExpiryControls(row);
         }
 
-        row.appendChild(cell);
-    });
 
-                   // Second delete button: delete the entire attachment row.
-        const actionCell = document.createElement("td");
-        actionCell.className = "text-center align-middle";
+        function daUpdateExpiryControls(row) {
+            const trackExpiry = row.querySelector(".da-trackExpiry");
+            const enabled = row.querySelector(".da-expiryDateEnabled");
+            const date = row.querySelector(".da-expiryDate");
 
-        const deleteRowButton = document.createElement("button");
-        deleteRowButton.type = "button";
-        deleteRowButton.className = "btn btn-danger btn-sm da-delete-row";
-        deleteRowButton.title = "Delete attachment row";
-        deleteRowButton.innerHTML = '<i class="fas fa-trash"></i>';
+            if (!trackExpiry || !enabled || !date) return;
 
-        deleteRowButton.addEventListener("click", function () {
-            row.remove();
-            daSyncAttachments();
-        });
+            enabled.disabled = !trackExpiry.checked;
 
-        actionCell.appendChild(deleteRowButton);
-        row.appendChild(actionCell);
+            if (!trackExpiry.checked) {
+                enabled.checked = false;
+                date.value = "";
+            }
+
+            date.disabled = !trackExpiry.checked || !enabled.checked;
+        }
 
 
-    body.appendChild(row);
-
-    daUpdateExpiryControls(row);
-}
-
-
-function daUpdateExpiryControls(row) {
-    const trackExpiry = row.querySelector(".da-trackExpiry");
-    const enabled = row.querySelector(".da-expiryDateEnabled");
-    const date = row.querySelector(".da-expiryDate");
-
-    if (!trackExpiry || !enabled || !date) return;
-
-    enabled.disabled = !trackExpiry.checked;
-
-    if (!trackExpiry.checked) {
-        enabled.checked = false;
-        date.value = "";
-    }
-
-    date.disabled = !trackExpiry.checked || !enabled.checked;
-}
-
-
-// Copy the attachment grid values into the hidden form field.
+        // Copy the attachment grid values into the hidden form field.
         function daSyncAttachments() {
             const hidden = document.getElementById("daAttachmentsJson");
 
@@ -1273,49 +1289,55 @@ function daUpdateExpiryControls(row) {
 
             const rows = document.querySelectorAll("#daAttachmentsBody tr");
 
-    const attachments = [];
+            const attachments = [];
 
-    rows.forEach(row => {
-        const item = {};
+            rows.forEach((row, rowIndex) => {
+                const item = {};
 
-        (daAttachmentConfig.headers || []).forEach(header => {
-            const field = header.field;
-            const type = header.type;
+                const uploadInput = row.querySelector(".da-fileName-input");
+                if (uploadInput) {
+                    uploadInput.name = `Form.AttachmentFiles[${rowIndex}]`;
+                }
+
+                (daAttachmentConfig.headers || []).forEach(header => {
+                    const field = header.field;
+                    const type = header.type;
 
                     if (type === "show") {
-            const button = row.querySelector(".da-show");
-            item[field] = button?.dataset.shown === "true";
+                        const button = row.querySelector(".da-show");
+                        item[field] = button?.dataset.shown === "true";
 
-        } else if (type === "checkbox") {
-            const checkbox = row.querySelector(`.da-${field}`);
-            item[field] = checkbox ? checkbox.checked : false;
+                    } else if (type === "checkbox") {
+                        const checkbox = row.querySelector(`.da-${field}`);
+                        item[field] = checkbox ? checkbox.checked : false;
 
-            } else if (type === "select" || type === "text") {
-                const input = row.querySelector(`.da-${field}`);
-                item[field] = input ? input.value : "";
+                    } else if (type === "select" || type === "text") {
+                        const input = row.querySelector(`.da-${field}`);
+                        item[field] = input ? input.value : "";
 
-            } else if (type === "file") {
-                const fileInput = row.querySelector(`.da-${field}-input`);
-                const fileName = row.querySelector(".da-file-name");
+                    } else if (type === "file") {
+                        const fileInput = row.querySelector(`.da-${field}-input`);
+                        const fileName = row.querySelector(".da-file-name");
 
-                item[field] = fileInput?.files?.length
-                    ? fileInput.files[0].name
-                    : (fileName?.textContent || "");
+                        item[field] = fileInput?.files?.length
+                            ? fileInput.files[0].name
+                            : (fileName?.textContent || "");
+                        item.filePath = row.dataset.filePath || "";
 
-            } else if (type === "dateToggle") {
-                const checkbox = row.querySelector(`.da-${field}`);
-                const date = row.querySelector(`.da-${header.dateField}`);
+                    } else if (type === "dateToggle") {
+                        const checkbox = row.querySelector(`.da-${field}`);
+                        const date = row.querySelector(`.da-${header.dateField}`);
 
-                item[field] = checkbox ? checkbox.checked : false;
-                item[header.dateField] = date ? date.value : "";
-            }
-        });
+                        item[field] = checkbox ? checkbox.checked : false;
+                        item[header.dateField] = date ? date.value : "";
+                    }
+                });
 
-        attachments.push(item);
-    });
+                attachments.push(item);
+            });
 
-    hidden.value = JSON.stringify(attachments);
-}
+            hidden.value = JSON.stringify(attachments);
+        }
 
 
         
@@ -1335,7 +1357,7 @@ function daUpdateExpiryControls(row) {
             }
         }
 
-                async function daLoadFormLabels() {
+        async function daLoadFormLabels() {
             const response = await fetch(
                 '@Url.Content("~/data/DisciplinaryAction/disciplinary-action-config.json")'
             );
@@ -1353,48 +1375,71 @@ function daUpdateExpiryControls(row) {
         document.addEventListener("DOMContentLoaded", function () {
             const form = document.getElementById("daForm");
             form.addEventListener("submit", function () {
-    daSyncAttachments();
-});
+                daSyncAttachments();
+            });
             const employeeSelect = document.getElementById("daEmployeeSelect");
             const departmentInput = document.getElementById("daDepartment");
             const formStatus = document.getElementById("daFormStatus");
             const hrStatus = document.getElementById("daHrStatus");
 
-                hrStatus.addEventListener("change", daUpdateClosingComments);
-                daUpdateClosingComments();
+            // Add a new attachment row.
+            document.getElementById("daAddAttachmentButton")
+                .addEventListener("click", function () {
+                    if (!daAttachmentConfig) {
+                        alert("Attachment configuration is not loaded yet.");
+                        return;
+                    }
+                    daAddAttachmentRow();
+                    daSyncAttachments();
+                });
+
+            // Keep grid values and multipart file names synchronized.
+            const attachmentBody = document.getElementById("daAttachmentsBody");
+            attachmentBody.addEventListener("input", daSyncAttachments);
+            attachmentBody.addEventListener("change", function (event) {
+                const row = event.target.closest("tr");
+                if (row) daUpdateExpiryControls(row);
+                daSyncAttachments();
+            });
+
+
+            hrStatus.addEventListener("change", daUpdateClosingComments);
+            daUpdateClosingComments();
 
             daLoadAttachments();
             daLoadFormLabels().catch(console.error);
 
-                    document.getElementById("daShowFileLimits")
-            .addEventListener("click", function () {
-                daShowFileLimits();
-            });
+            const showLimitsButton = document.getElementById("daShowFileLimits");
+            if (showLimitsButton) {
+                showLimitsButton.addEventListener("click", function () {
+                    daShowFileLimits();
+                });
+            }
 
             function updateEmployeeDetails() {
                 const selected = employeeSelect.options[employeeSelect.selectedIndex];
                 departmentInput.value = selected?.dataset.department || "";
             }
 
-                    function resetForm() {
-            form.reset();
+            function resetForm() {
+                form.reset();
 
-            // Clear the attachment grid.
-            const attachmentBody =
-                document.getElementById("daAttachmentsBody");
+                // Clear the attachment grid.
+                const attachmentBody =
+                    document.getElementById("daAttachmentsBody");
 
-            attachmentBody.innerHTML = "";
+                attachmentBody.innerHTML = "";
 
-            if (daAttachmentConfig) {
-                daAddAttachmentRow();
-                daSyncAttachments();
+                if (daAttachmentConfig) {
+                    daAddAttachmentRow();
+                    daSyncAttachments();
+                }
+
+                formStatus.textContent = "New Disciplinary Action";
+
+                updateEmployeeDetails();
+                daUpdateClosingComments();
             }
-
-            formStatus.textContent = "New Disciplinary Action";
-
-            updateEmployeeDetails();
-            daUpdateClosingComments();
-        }
 
             employeeSelect.addEventListener("change", updateEmployeeDetails);
 

@@ -1,17 +1,29 @@
-@using System.Text.Json
-@model JsonElement
+@using System.Text.Json.Nodes
+@model JsonObject
 
 @{
     ViewData["Title"] = "Report Center";
     Layout = "_Layout";
 
-    var page = Model.GetProperty("page");
-    var reports = page.GetProperty("reports").EnumerateArray().ToList();
-    var formats = page.GetProperty("exportFormats").EnumerateArray().ToList();
-    var layouts = page.GetProperty("layouts").EnumerateArray().ToList();
+    JsonObject page = Model["page"] as JsonObject ?? new JsonObject();
+    string title = page["title"]?.ToString() ?? "Report Center";
+    JsonArray reports = page["reports"] as JsonArray ?? new JsonArray();
+    JsonArray formats = page["exportFormats"] as JsonArray ?? new JsonArray();
+    JsonArray layouts = page["layouts"] as JsonArray ?? new JsonArray();
+    JsonArray actions = page["actions"] as JsonArray ?? new JsonArray();
+
+    JsonObject? printAction = actions
+        .OfType<JsonObject>()
+        .FirstOrDefault(a => string.Equals(a["id"]?.ToString(), "Print", StringComparison.OrdinalIgnoreCase));
+
+    string printLabel = printAction?["label"]?.ToString() ?? "Print";
+    string printIcon = printAction?["icon"]?.ToString() ?? "";
+    string printStyle = printAction?["style"]?.ToString() ?? "dark";
+    bool printVisible = !string.Equals(printAction?["visible"]?.ToString(), "false", StringComparison.OrdinalIgnoreCase);
 }
 
 <style>
+
     .rc-page {
         padding: 20px;
         width: 100%;
@@ -358,233 +370,149 @@
             flex: 1;
         }
     }
+
+    /* JSON-defined action styles */
+    .rc-btn.save-btn {
+        background: #198754;
+    }
+
+    .rc-btn.email-btn {
+        background: #0d6efd;
+    }
+
+    .rc-btn.print-btn {
+        background: #6f42c1;
+    }
 </style>
 
 <div class="rc-page">
-
-    <!-- PAGE HEADER -->
     <div class="rc-toolbar">
-        <h5 class="rc-title">
-            <i class="fa fa-file-alt"></i>
-            @(page.GetProperty("title").GetString().ToUpperInvariant())
-        </h5>
+        <h5 class="rc-title">@title.ToUpperInvariant()</h5>
     </div>
 
-    <!-- REPORT LIST -->
     <div class="rc-list">
-
-        @foreach (var report in reports)
+        @foreach (JsonNode? reportNode in reports)
         {
-            var reportId = report.GetProperty("id").GetString();
-            var reportName = report.GetProperty("name").GetString();
-            var description = report.GetProperty("description").GetString();
-            var previewRoute = report.GetProperty("previewRoute").GetString();
+            JsonObject report = reportNode as JsonObject ?? new JsonObject();
+            string reportId = report["id"]?.ToString() ?? "";
+            string reportName = report["name"]?.ToString() ?? "";
+            string description = report["description"]?.ToString() ?? "";
+            string previewRoute = report["previewRoute"]?.ToString() ?? "";
 
             <div class="rc-item">
-
                 <div>
                     <p class="rc-name">@reportName</p>
                     <p class="rc-description">@description</p>
                 </div>
-
                 <div class="rc-actions">
-
-                    <button type="button"
-                            class="rc-btn dark print-report-btn"
-                            data-report-id="@reportId"
-                            data-report-name="@reportName"
-                            data-preview-route="@previewRoute">
-                        <i class="fa fa-print"></i> Print
-                    </button>
-
+                    @if (printVisible)
+                    {
+                        <button type="button"
+                                class="rc-btn @printStyle print-report-btn"
+                                data-report-id="@reportId"
+                                data-report-name="@reportName"
+                                data-preview-route="@previewRoute">
+                            @if (!string.IsNullOrWhiteSpace(printIcon))
+                            {
+                                <i class="fa @printIcon"></i>
+                            }
+                            @printLabel
+                        </button>
+                    }
                 </div>
-
             </div>
         }
-
     </div>
-
 </div>
 
-<!-- PRINT SETTINGS MODAL -->
 <div class="rc-modal-overlay" id="printModal">
-
     <div class="rc-modal">
-
         <div class="rc-modal-header">
-
             <div class="rc-modal-heading">
-
-                <div class="rc-modal-icon">
-                    <i class="fa fa-print"></i>
-                </div>
-
                 <div>
                     <h5>Print Settings</h5>
-                    <p class="rc-modal-subtitle">
-                        Choose your report layout and file format
-                    </p>
+                    <p class="rc-modal-subtitle">Choose your report layout and file format</p>
                 </div>
-
             </div>
-
-            <button type="button"
-                    class="rc-modal-close"
-                    id="closePrintModal">
-                &times;
-            </button>
-
+            <button type="button" class="rc-modal-close" id="closePrintModal">&times;</button>
         </div>
 
         <div class="rc-modal-body">
-
             <div class="rc-modal-report">
-
-                <div class="rc-modal-report-icon">
-                    <i class="fa fa-file-alt"></i>
-                </div>
-
                 <div>
-                    <p class="rc-modal-report-name"
-                       id="selectedReportName">
-                        Loan Request
-                    </p>
-
-                    <p class="rc-modal-report-description">
-                        Select the preferred output settings.
-                    </p>
+                    <p class="rc-modal-report-name" id="selectedReportName">Select a report</p>
+                    <p class="rc-modal-report-description">Select the preferred output settings.</p>
                 </div>
-
             </div>
 
             <div class="rc-modal-field">
-
-                <label for="printLayoutSelect">
-                    <i class="fa fa-layer-group"></i>
-                    SELECT LAYOUT
-                </label>
-
+                <label for="printLayoutSelect">SELECT LAYOUT</label>
                 <select id="printLayoutSelect">
-
-                    @foreach (var layout in layouts)
+                    @foreach (JsonNode? layoutNode in layouts)
                     {
-                        <option value="@layout.GetProperty("value").GetString()">
-                            @layout.GetProperty("label").GetString()
-                        </option>
+                        JsonObject layout = layoutNode as JsonObject ?? new JsonObject();
+                        <option value="@layout["value"]">@layout["label"]</option>
                     }
-
                 </select>
-
             </div>
 
             <div class="rc-modal-field">
-
-                <label for="printFormatSelect">
-                    <i class="fa fa-file-export"></i>
-                    FILE TYPE
-                </label>
-
+                <label for="printFormatSelect">FILE TYPE</label>
                 <select id="printFormatSelect">
-
-                    @foreach (var format in formats)
+                    @foreach (JsonNode? formatNode in formats)
                     {
-                        <option value="@format.GetProperty("value").GetString()">
-                            @format.GetProperty("label").GetString()
-                        </option>
+                        JsonObject format = formatNode as JsonObject ?? new JsonObject();
+                        <option value="@format["value"]">@format["label"]</option>
                     }
-
                 </select>
-
             </div>
-
         </div>
 
         <div class="rc-modal-footer">
-
-            <button type="button"
-                    class="rc-btn modal-cancel"
-                    id="cancelPrintModal">
-                <i class="fa fa-times"></i> Cancel
-            </button>
-
-            <button type="button"
-                    class="rc-btn modal-continue"
-                    id="continuePrint">
-                Continue <i class="fa fa-arrow-right"></i>
-            </button>
-
+            <button type="button" class="rc-btn modal-cancel" id="cancelPrintModal">Cancel</button>
+            <button type="button" class="rc-btn modal-continue" id="continuePrint">Continue</button>
         </div>
-
     </div>
-
 </div>
 
-
 <script>
-
     let selectedPreviewRoute = "";
 
     const printModal = document.getElementById("printModal");
+    const selectedReportName = document.getElementById("selectedReportName");
+    /** @@type {HTMLSelectElement|null} */
+    const printLayoutSelect = document.getElementById("printLayoutSelect");
+    /** @@type {HTMLSelectElement|null} */
+    const printFormatSelect = document.getElementById("printFormatSelect");
 
-    const selectedReportName =
-        document.getElementById("selectedReportName");
-
-    const printLayoutSelect =
-        document.getElementById("printLayoutSelect");
-
-    const printFormatSelect =
-        document.getElementById("printFormatSelect");
-
-    // OPEN PRINT MODAL
     document.querySelectorAll(".print-report-btn").forEach(button => {
-
-        button.addEventListener("click", function() {
-
-            selectedPreviewRoute = this.dataset.previewRoute;
-
-            selectedReportName.textContent =
-                "Report: " + this.dataset.reportName;
-
-            printModal.classList.add("show");
-
+        button.addEventListener("click", () => {
+            selectedPreviewRoute = button.getAttribute("data-preview-route") || "";
+            if (selectedReportName) {
+                selectedReportName.textContent = "Report: " + (button.getAttribute("data-report-name") || "");
+            }
+            printModal?.classList.add("show");
         });
-
     });
 
-    // CLOSE MODAL
     function closePrintModal() {
-        printModal.classList.remove("show");
+        printModal?.classList.remove("show");
     }
 
-    document.getElementById("closePrintModal")
-        .addEventListener("click", closePrintModal);
+    document.getElementById("closePrintModal")?.addEventListener("click", closePrintModal);
+    document.getElementById("cancelPrintModal")?.addEventListener("click", closePrintModal);
 
-    document.getElementById("cancelPrintModal")
-        .addEventListener("click", closePrintModal);
-
-    // CLOSE WHEN CLICKING OUTSIDE
-    printModal.addEventListener("click", function(event) {
-
-        if (event.target === printModal) {
-            closePrintModal();
-        }
-
+    printModal?.addEventListener("click", event => {
+        if (event.target === printModal) closePrintModal();
     });
 
-    // CONTINUE TO PREVIEW
-    document.getElementById("continuePrint")
-        .addEventListener("click", function() {
-
-            const selectedLayout = printLayoutSelect.value;
-            const selectedFormat = printFormatSelect.value;
-
-            // Remember the selected settings for the Preview page.
-            sessionStorage.setItem("reportLayout", selectedLayout);
-            sessionStorage.setItem("reportExportFormat", selectedFormat);
-
-            // Open the selected report preview.
-            window.location.href = selectedPreviewRoute;
-
-        });
-
+    document.getElementById("continuePrint")?.addEventListener("click", () => {
+        if (!selectedPreviewRoute) {
+            alert("Please select a report.");
+            return;
+        }
+        sessionStorage.setItem("reportLayout", printLayoutSelect?.value || "Default");
+        sessionStorage.setItem("reportExportFormat", printFormatSelect?.value || "PDF");
+        window.location.href = selectedPreviewRoute;
+    });
 </script>

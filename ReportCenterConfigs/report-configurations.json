@@ -1,0 +1,32 @@
+{
+  "reports": [
+    {
+      "id": "LoanRequest",
+      "headerId": 41,
+      "rdlcFile": "loan_request.rdlc",
+      "storedProcedure": "dbo.sp_PrintLoanRequest",
+      "dataSetName": "DataSet1",
+      "parameterName": "iHeaderId",
+      "databaseParameterName": "@iHeaderId",
+      "dataSourceType": "StoredProcedure"
+    },
+    {
+      "id": "ServiceConnect",
+      "headerId": 0,
+      "rdlcFile": "ServiceCertificate.rdlc",
+      "dataSetName": "",
+      "parameters": [
+        "EmployeeName",
+        "Country",
+        "CivilIDPassportNo",
+        "StartDate",
+        "LastWorkingDate",
+        "Designation",
+        "DocumentRef",
+        "DocumentDate",
+        "GenderPronoun"
+      ],
+      "dataSourceType": "Pending"
+    }
+  ]
+}
