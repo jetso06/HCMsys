@@ -802,8 +802,8 @@
                 border-color: #4e73df;
             }
         /* =========================================================
-       ROLE MASTER TITLE BAR
-       ========================================================= */
+           ROLE MASTER TITLE BAR
+           ========================================================= */
 
         .role-page > .card:first-child {
             width: 100%;
@@ -965,6 +965,7 @@
             box-shadow: none;
         }
     }
+
     .role-popup-title {
         font-size: 1.15rem;
         font-weight: 800;
@@ -1652,84 +1653,84 @@
 </div>
 <script>
 
-        /* =========================================================
-           DATA
-        ========================================================= */
+    /* =========================================================
+       DATA
+    ========================================================= */
 
-        let rolesData = [];
-        let accessRightsData = [];
-        let reportsData = [];
-        let dashboardsData = [];
+    let rolesData = [];
+    let accessRightsData = [];
+    let reportsData = [];
+    let dashboardsData = [];
 
-        let modulesData = [];
-        let menusData = [];
-        let menuTypesData = [];
-        let menuActionsData = [];
+    let modulesData = [];
+    let menusData = [];
+    let menuTypesData = [];
+    let menuActionsData = [];
 
-        let selectedRoleId = null;
-        let selectedModuleId = null;
-        let selectedMenuId = null;
-        let dbRoles = [];   // roles loaded from SQL
-        let profilesData = [];                 // active profiles from M_Profile_Header
-            const REPORT_FORM_TYPE    = 9;    // M_Forms.iFormType for Reports
+    let selectedRoleId = null;
+    let selectedModuleId = null;
+    let selectedMenuId = null;
+    let dbRoles = [];   // roles loaded from SQL
+    let profilesData = [];                 // active profiles from M_Profile_Header
+    const REPORT_FORM_TYPE = 9;    // M_Forms.iFormType for Reports
     const DASHBOARD_FORM_TYPE = 10;   // SET THIS: iFormType used for Dashboards (see note at the end)
 
     let reportFormsData = [];
     let dashboardFormsData = [];
     let reportAccessState = {};       // { formId: { sel, full, access, export, print } }
     let dashboardAccessState = {};    // { formId: true/false }
-        let checkedProfileIds = new Set();     // profiles ticked in the grid
+    let checkedProfileIds = new Set();     // profiles ticked in the grid
 
-        const accessOptions = [
-            "No Access",
-            "Own",
-            "Team",
-            "Parent",
-            "Public",
-            "Location",
-            "Entity",
-            "Department"
-        ];
+    const accessOptions = [
+        "No Access",
+        "Own",
+        "Team",
+        "Parent",
+        "Public",
+        "Location",
+        "Entity",
+        "Department"
+    ];
 
-            const appCtx = {
+    const appCtx = {
         userid: parseInt('@HCMSys.Global.userid') || 0,
         compid: parseInt('@(HCMSys.Global.compid ?? "0")') || 0
     };
 
-        /* =========================================================
-           READY
-        ========================================================= */
+    /* =========================================================
+       READY
+    ========================================================= */
 
-        $(document).ready(function () {
+    $(document).ready(function () {
 
-            loadRoleData();
-            //loadModuleData();
+        loadRoleData();
+        //loadModuleData();
 
 
-            $('.workflow-tab').on('click', function () {
+        $('.workflow-tab').on('click', function () {
 
-                const workflow = $(this).data('workflow');
+            const workflow = $(this).data('workflow');
 
-                $('.workflow-tab').removeClass('active');
-                $(this).addClass('active');
+            $('.workflow-tab').removeClass('active');
+            $(this).addClass('active');
 
-                $('.workflow-panel').removeClass('active');
-                $('#workflow-' + workflow).addClass('active');
-
-            });
-
-            // ADD THIS LINE HERE:
-            //loadRoleDropdowns();
-               loadRoleNamesFromDb();
-               loadActiveProfiles();
-               loadProfileAccess();    // starts empty until a profile is ticked
-
-               loadReportForms();
-               loadDashboardForms();
+            $('.workflow-panel').removeClass('active');
+            $('#workflow-' + workflow).addClass('active');
 
         });
 
-        function loadRoleNamesFromDb() {
+        // ADD THIS LINE HERE:
+        //loadRoleDropdowns();
+        loadRoleNamesFromDb();
+        loadActiveProfiles();
+        loadProfileAccess();    // starts empty until a profile is ticked
+
+        loadReportForms();
+        loadDashboardForms();
+
+    });
+
+    function loadRoleNamesFromDb() {
         $.ajax({
             url: '@Url.Action("GetRoles", "Master")',
             type: 'GET',
@@ -1756,7 +1757,7 @@
         });
     }
 
-        function loadActiveProfiles() {
+    function loadActiveProfiles() {
         $.ajax({
             url: '@Url.Action("GetActiveProfiles", "Master")',
             type: 'GET',
@@ -1777,7 +1778,7 @@
         });
     }
 
-        function loadReportForms() {
+    function loadReportForms() {
         $.getJSON('@Url.Action("GetFormsByType", "Master")', { formType: REPORT_FORM_TYPE })
             .done(function (response) {
                 if (!(response && response.success)) {
@@ -1806,7 +1807,7 @@
                 console.error('GetFormsByType (dashboards) failed:', xhr.status, xhr.responseText);
             });
     }
-        /* Builds Modules -> Menus -> Actions from the selected profiles */
+    /* Builds Modules -> Menus -> Actions from the selected profiles */
     function loadProfileAccess() {
 
         const ids = Array.from(checkedProfileIds);
@@ -1881,7 +1882,7 @@
         });
     }
 
-           $(document).on('change', '.profile-selector', function () {
+    $(document).on('change', '.profile-selector', function () {
         const id = String($(this).val());
 
         if ($(this).is(':checked')) checkedProfileIds.add(id);
@@ -1889,47 +1890,47 @@
 
         loadProfileAccess();     // rebuild Modules / Menus / Access Rights
     });
-        /* =========================================================
-           LOAD ROLE JSON
-        ========================================================= */
+    /* =========================================================
+       LOAD ROLE JSON
+    ========================================================= */
 
-        function loadRoleData() {
+    function loadRoleData() {
 
-            Promise.all([
+        Promise.all([
 
-                fetch('/data/roles.json')
-                    .then(function (response) {
-                        if (!response.ok) {
-                            throw new Error('Unable to load roles.json');
-                        }
-                        return response.json();
-                    }),
+            fetch('/data/roles.json')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Unable to load roles.json');
+                    }
+                    return response.json();
+                }),
 
-                fetch('/data/access-rights.json')
-                    .then(function (response) {
-                        if (!response.ok) {
-                            throw new Error('Unable to load access-rights.json');
-                        }
-                        return response.json();
-                    }),
+            fetch('/data/access-rights.json')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Unable to load access-rights.json');
+                    }
+                    return response.json();
+                }),
 
-                fetch('/data/reports.json')
-                    .then(function (response) {
-                        if (!response.ok) {
-                            throw new Error('Unable to load reports.json');
-                        }
-                        return response.json();
-                    }),
+            fetch('/data/reports.json')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Unable to load reports.json');
+                    }
+                    return response.json();
+                }),
 
-                fetch('/data/dashboards.json')
-                    .then(function (response) {
-                        if (!response.ok) {
-                            throw new Error('Unable to load dashboards.json');
-                        }
-                        return response.json();
-                    })
+            fetch('/data/dashboards.json')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Unable to load dashboards.json');
+                    }
+                    return response.json();
+                })
 
-            ])
+        ])
 
             .then(function (data) {
 
@@ -1949,47 +1950,47 @@
                 console.error('Role JSON loading error:', error);
 
                 $('#roleTableBody').html(`
-                    <tr>
-                        <td colspan="4" class="text-center text-danger py-4">
-                            Unable to load roles.json
-                        </td>
-                    </tr>
-                `);
+                        <tr>
+                            <td colspan="4" class="text-center text-danger py-4">
+                                Unable to load roles.json
+                            </td>
+                        </tr>
+                    `);
 
             });
 
-        }
+    }
 
 
-        /* =========================================================
-           LOAD MODULE JSON
-        ========================================================= */
+    /* =========================================================
+       LOAD MODULE JSON
+    ========================================================= */
 
-        function loadModuleData() {
+    function loadModuleData() {
 
-            Promise.all([
+        Promise.all([
 
-                fetch('/data/modules.json').then(function (response) {
-                    if (!response.ok) throw new Error('Unable to load modules.json');
-                    return response.json();
-                }),
+            fetch('/data/modules.json').then(function (response) {
+                if (!response.ok) throw new Error('Unable to load modules.json');
+                return response.json();
+            }),
 
-                fetch('/data/menus.json').then(function (response) {
-                    if (!response.ok) throw new Error('Unable to load menus.json');
-                    return response.json();
-                }),
+            fetch('/data/menus.json').then(function (response) {
+                if (!response.ok) throw new Error('Unable to load menus.json');
+                return response.json();
+            }),
 
-                fetch('/data/menu-types.json').then(function (response) {
-                    if (!response.ok) throw new Error('Unable to load menu-types.json');
-                    return response.json();
-                }),
+            fetch('/data/menu-types.json').then(function (response) {
+                if (!response.ok) throw new Error('Unable to load menu-types.json');
+                return response.json();
+            }),
 
-                fetch('/data/menu-actions.json').then(function (response) {
-                    if (!response.ok) throw new Error('Unable to load menu-actions.json');
-                    return response.json();
-                })
+            fetch('/data/menu-actions.json').then(function (response) {
+                if (!response.ok) throw new Error('Unable to load menu-actions.json');
+                return response.json();
+            })
 
-            ])
+        ])
 
             .then(function (data) {
 
@@ -2022,90 +2023,90 @@
                 $('#moduleTabs').empty();
 
                 $('#menuGridRows').html(`
-                    <div class="no-menu-message">
-                        Unable to load module data.
-                    </div>
-                `);
+                        <div class="no-menu-message">
+                            Unable to load module data.
+                        </div>
+                    `);
 
             });
 
-        }
+    }
 
 
-        /* =========================================================
-           RENDER ROLES
-        ========================================================= */
+    /* =========================================================
+       RENDER ROLES
+    ========================================================= */
 
-       /*  function renderRoles() {
+    /*  function renderRoles() {
 
-            const tbody = $('#roleTableBody');
+         const tbody = $('#roleTableBody');
 
-            tbody.empty();
+         tbody.empty();
     profilesData.forEach(function (profile) {
 
-           const checked = checkedProfileIds.has(String(profile.iMid)) ? 'checked' : '';
+        const checked = checkedProfileIds.has(String(profile.iMid)) ? 'checked' : '';
 
-                tbody.append(`
-                    <tr>
+             tbody.append(`
+                 <tr>
 
-                        <td class="select-column">
+                     <td class="select-column">
 
-                           <input type="checkbox"
-                           class="profile-selector"
-                           value="${escapeHtml(profile.iMid)}"
-                           ${checked} />
-
-
-                        </td>
-
-                        <td>
-                            ${escapeHtml(role.sName)}
-                        </td>
-
-                         <!-- Description column commented out
-                             <td>${escapeHtml(profile.sRemarks)}</td>
-                           -->
+                        <input type="checkbox"
+                        class="profile-selector"
+                        value="${escapeHtml(profile.iMid)}"
+                        ${checked} />
 
 
-                        <td class="status-column">
+                     </td>
 
-                            <span class="badge ${
-                                Number(role.bStatus) === 1
-                                    ? 'badge-success'
-                                    : 'badge-secondary'
-                            }">
+                     <td>
+                         ${escapeHtml(role.sName)}
+                     </td>
 
-                                ${
-                                    Number(role.bStatus) === 1
-                                        ? 'Active'
-                                        : 'Inactive'
-                                }
+                      <!-- Description column commented out
+                          <td>${escapeHtml(profile.sRemarks)}</td>
+                        -->
 
-                            </span>
 
-                        </td>
+                     <td class="status-column">
 
-                    </tr>
-                `);
+                         <span class="badge ${
+                             Number(role.bStatus) === 1
+                                 ? 'badge-success'
+                                 : 'badge-secondary'
+                         }">
 
-            });
+                             ${
+                                 Number(role.bStatus) === 1
+                                     ? 'Active'
+                                     : 'Inactive'
+                             }
 
-            if (rolesData.length === 0) {
+                         </span>
 
-                tbody.html(`
-                    <tr>
-                        <td colspan="4"
-                            class="text-center text-muted py-4">
-                            No roles available.
-                        </td>
-                    </tr>
-                `);
+                     </td>
 
-            }
+                 </tr>
+             `);
 
-        } */
+         });
 
-       function renderRoles() {
+         if (rolesData.length === 0) {
+
+             tbody.html(`
+                 <tr>
+                     <td colspan="4"
+                         class="text-center text-muted py-4">
+                         No roles available.
+                     </td>
+                 </tr>
+             `);
+
+         }
+
+     } */
+
+    function renderRoles() {
 
         const tbody = $('#roleTableBody');
         tbody.empty();
@@ -2115,131 +2116,131 @@
             const checked = checkedProfileIds.has(String(profile.iMid)) ? 'checked' : '';
 
             tbody.append(`
-                <tr>
-                    <td class="select-column">
-                        <input type="checkbox"
-                               class="profile-selector"
-                               value="${escapeHtml(profile.iMid)}"
-                               ${checked} />
-                    </td>
+                    <tr>
+                        <td class="select-column">
+                            <input type="checkbox"
+                                   class="profile-selector"
+                                   value="${escapeHtml(profile.iMid)}"
+                                   ${checked} />
+                        </td>
 
-                    <td>${escapeHtml(profile.sName)}</td>
+                        <td>${escapeHtml(profile.sName)}</td>
 
-                    <!-- Description column commented out
-                    <td>${escapeHtml(profile.sRemarks)}</td>
-                    -->
+                        <!-- Description column commented out
+                        <td>${escapeHtml(profile.sRemarks)}</td>
+                        -->
 
-                    <td class="status-column">
-                        <span class="badge badge-success">Active</span>
-                    </td>
-                </tr>
-            `);
+                        <td class="status-column">
+                            <span class="badge badge-success">Active</span>
+                        </td>
+                    </tr>
+                `);
         });
 
         if (profilesData.length === 0) {
             tbody.html(`
-                <tr>
-                    <td colspan="3" class="text-center text-muted py-4">
-                        No active profiles available.
-                    </td>
-                </tr>
-            `);
+                    <tr>
+                        <td colspan="3" class="text-center text-muted py-4">
+                            No active profiles available.
+                        </td>
+                    </tr>
+                `);
         }
     }
 
 
-        /* =========================================================
-           SELECT ROLE
-        ========================================================= */
+    /* =========================================================
+       SELECT ROLE
+    ========================================================= */
 
-        function selectRole(roleId) {
+    function selectRole(roleId) {
 
-            selectedRoleId = Number(roleId);
+        selectedRoleId = Number(roleId);
 
-            $('.role-selector').prop('checked', false);
+        $('.role-selector').prop('checked', false);
 
-            $(`.role-selector[value="${roleId}"]`)
-                .prop('checked', true);
-
-
-            const role = rolesData.find(function (item) {
-                return Number(item.iId) === Number(roleId);
-            });
-
-            if (!role) return;
+        $(`.role-selector[value="${roleId}"]`)
+            .prop('checked', true);
 
 
-            $('#selectedRoleName').text(role.sName);
-            $('#selectedRoleBadge').text('1 Selected');
+        const role = rolesData.find(function (item) {
+            return Number(item.iId) === Number(roleId);
+        });
 
-            $('#accessRoleName').text(role.sName);
-            $('#reportsRoleName').text(role.sName);
-            $('#dashboardRoleName').text(role.sName);
-
-
-            renderReports();
-
-        }
+        if (!role) return;
 
 
-        /* =========================================================
-           MODULE TABS
-        ========================================================= */
+        $('#selectedRoleName').text(role.sName);
+        $('#selectedRoleBadge').text('1 Selected');
 
-        function renderModuleTabs() {
-
-            const container = $('#moduleTabs');
-
-            container.empty();
-
-            modulesData.forEach(function (module) {
-
-                const disabledClass =
-                    Number(module.bStatus) === 0
-                        ? ' module-disabled'
-                        : '';
-
-                container.append(`
-                    <a href="#"
-                       class="module-tab${disabledClass}"
-                       data-module-id="${module.iId}">
-
-                        ${escapeHtml(module.sName)}
-
-                    </a>
-                `);
-
-            });
-
-        }
+        $('#accessRoleName').text(role.sName);
+        $('#reportsRoleName').text(role.sName);
+        $('#dashboardRoleName').text(role.sName);
 
 
-        $(document).on('click', '.module-tab', function (e) {
+        renderReports();
 
-            e.preventDefault();
+    }
 
-            const moduleId =
-                Number($(this).data('module-id'));
 
-            const module =
-                modulesData.find(function (item) {
-                    return Number(item.iId) === moduleId;
-                });
+    /* =========================================================
+       MODULE TABS
+    ========================================================= */
 
-            if (!module || Number(module.bStatus) === 0) {
-                return;
-            }
+    function renderModuleTabs() {
 
-            selectModule(moduleId);
+        const container = $('#moduleTabs');
+
+        container.empty();
+
+        modulesData.forEach(function (module) {
+
+            const disabledClass =
+                Number(module.bStatus) === 0
+                    ? ' module-disabled'
+                    : '';
+
+            container.append(`
+                        <a href="#"
+                           class="module-tab${disabledClass}"
+                           data-module-id="${module.iId}">
+
+                            ${escapeHtml(module.sName)}
+
+                        </a>
+                    `);
 
         });
 
+    }
 
-        /* =========================================================
-           SELECT MODULE
-        ========================================================= */
 
-        function selectModule(moduleId) {
+    $(document).on('click', '.module-tab', function (e) {
+
+        e.preventDefault();
+
+        const moduleId =
+            Number($(this).data('module-id'));
+
+        const module =
+            modulesData.find(function (item) {
+                return Number(item.iId) === moduleId;
+            });
+
+        if (!module || Number(module.bStatus) === 0) {
+            return;
+        }
+
+        selectModule(moduleId);
+
+    });
+
+
+    /* =========================================================
+       SELECT MODULE
+    ========================================================= */
+
+    function selectModule(moduleId) {
 
         selectedModuleId = Number(moduleId);
 
@@ -2269,280 +2270,280 @@
     }
 
 
-        /* =========================================================
-           MENU LIST
-        ========================================================= */
+    /* =========================================================
+       MENU LIST
+    ========================================================= */
 
-        function renderMenuList(moduleId) {
+    function renderMenuList(moduleId) {
 
-            const container = $('#menuGridRows');
+        const container = $('#menuGridRows');
 
-            container.empty();
+        container.empty();
 
-            const menus =
-                menusData
-                    .filter(function (menu) {
+        const menus =
+            menusData
+                .filter(function (menu) {
 
-                        return Number(menu.iModuleId) === Number(moduleId)
-                            && Number(menu.bStatus) === 1;
+                    return Number(menu.iModuleId) === Number(moduleId)
+                        && Number(menu.bStatus) === 1;
 
-                    })
-                    .sort(function (a, b) {
+                })
+                .sort(function (a, b) {
 
-                        return Number(a.iSortOrder)
-                            - Number(b.iSortOrder);
+                    return Number(a.iSortOrder)
+                        - Number(b.iSortOrder);
 
-                    });
-
-
-            if (menus.length === 0) {
-
-                container.html(`
-                    <div class="no-menu-message">
-                        No menus available.
-                    </div>
-                `);
-
-                return;
-            }
+                });
 
 
-            menus.forEach(function (menu) {
+        if (menus.length === 0) {
 
-                const menuType =
-                    menuTypesData.find(function (type) {
-
-                        return Number(type.iId)
-                            === Number(menu.iMenuTypeId);
-
-                    });
-
-
-                const menuTypeName =
-                    menuType
-                        ? menuType.sName
-                        : 'Menu';
-
-
-                container.append(`
-                    <div class="menu-grid-row"
-                         data-menu-id="${menu.iId}">
-
-                        <div class="menu-name">
-
-                            <i class="fas fa-bars mr-2 text-primary"></i>
-
-                            ${escapeHtml(menu.sName)}
-
+            container.html(`
+                        <div class="no-menu-message">
+                            No menus available.
                         </div>
+                    `);
 
-                        <div class="menu-type">
-                            ${escapeHtml(menuTypeName)}
-                        </div>
-
-                    </div>
-                `);
-
-            });
-
-
+            return;
         }
 
 
-        /* =========================================================
-           SELECT MENU
-        ========================================================= */
-
-        function selectMenu(menuId) {
-
-            selectedMenuId = Number(menuId);
-
-            $('.menu-grid-row').removeClass('active');
-
-            $(`.menu-grid-row[data-menu-id="${menuId}"]`)
-                .addClass('active');
-
-
-            const menu =
-                menusData.find(function (item) {
-                    return Number(item.iId) === Number(menuId);
-                });
-
-            if (!menu) return;
-
+        menus.forEach(function (menu) {
 
             const menuType =
                 menuTypesData.find(function (type) {
+
                     return Number(type.iId)
                         === Number(menu.iMenuTypeId);
+
                 });
 
 
-            $('#accessMenuName')
-                .text(menu.sName || 'Menu');
-
-            $('#accessMenuType')
-                .text(
-                    menuType
-                        ? menuType.sName
-                        : 'Menu Type'
-                );
+            const menuTypeName =
+                menuType
+                    ? menuType.sName
+                    : 'Menu';
 
 
-            renderAccessGrid(menu);
+            container.append(`
+                        <div class="menu-grid-row"
+                             data-menu-id="${menu.iId}">
 
-            $('#accessGrid').addClass('visible');
+                            <div class="menu-name">
 
-        }
+                                <i class="fas fa-bars mr-2 text-primary"></i>
+
+                                ${escapeHtml(menu.sName)}
+
+                            </div>
+
+                            <div class="menu-type">
+                                ${escapeHtml(menuTypeName)}
+                            </div>
+
+                        </div>
+                    `);
+
+        });
 
 
-           /*  function loadRoleDropdowns() {
+    }
 
-            const roleNameDropdown = $('#role-name-header');
-            const descriptionDropdown = $('#description-header');
 
-            roleNameDropdown.empty();
-            descriptionDropdown.empty();
+    /* =========================================================
+       SELECT MENU
+    ========================================================= */
+
+    function selectMenu(menuId) {
+
+        selectedMenuId = Number(menuId);
+
+        $('.menu-grid-row').removeClass('active');
+
+        $(`.menu-grid-row[data-menu-id="${menuId}"]`)
+            .addClass('active');
+
+
+        const menu =
+            menusData.find(function (item) {
+                return Number(item.iId) === Number(menuId);
+            });
+
+        if (!menu) return;
+
+
+        const menuType =
+            menuTypesData.find(function (type) {
+                return Number(type.iId)
+                    === Number(menu.iMenuTypeId);
+            });
+
+
+        $('#accessMenuName')
+            .text(menu.sName || 'Menu');
+
+        $('#accessMenuType')
+            .text(
+                menuType
+                    ? menuType.sName
+                    : 'Menu Type'
+            );
+
+
+        renderAccessGrid(menu);
+
+        $('#accessGrid').addClass('visible');
+
+    }
+
+
+    /*  function loadRoleDropdowns() {
+
+     const roleNameDropdown = $('#role-name-header');
+     const descriptionDropdown = $('#description-header');
+
+     roleNameDropdown.empty();
+     descriptionDropdown.empty();
+
+     roleNameDropdown.append(
+         $('<option>', {
+             value: '',
+             text: 'Select Role Name'
+         })
+     );
+
+     descriptionDropdown.append(
+         $('<option>', {
+             value: '',
+             text: 'Select Description'
+         })
+     );
+
+     rolesData.forEach(function (role) {
+
+         roleNameDropdown.append(
+             $('<option>', {
+                 value: role.iMid,
+                 text: role.sName || ''
+             })
+         );
+
+         descriptionDropdown.append(
+             $('<option>', {
+                 value: role.iMid,
+                 text: role.sRemarks || ''
+             })
+         );
+     });
+    }
+
+     function addRole() {
+
+     selectedRoleId = null;
+
+     // Hide dropdowns
+     $('#role-name-header').addClass('d-none');
+     $('#description-header').addClass('d-none');
+
+     // Show textboxes
+     $('#role-name-input').removeClass('d-none');
+     $('#description-input').removeClass('d-none');
+
+     // Clear values
+     $('#role-name-input').val('');
+     $('#description-input').val('');
+
+     // Default Active
+     $('#active-header').prop('checked', true);
+
+     // Clear selection
+     $('.role-selector').prop('checked', false);
+
+     $('#selectedRoleName').text('New Role');
+     $('#selectedRoleBadge').text('0 Selected');
+
+     $('#accessRoleName').text('New Role');
+     $('#reportsRoleName').text('New Role');
+     $('#dashboardRoleName').text('New Role');
+
+     $('#role-name-input').focus();
+    } */
+
+    function loadRoleDropdowns() {
+
+        const roleNameDropdown = $('#role-name-header');
+        const descriptionDropdown = $('#description-header');
+
+        roleNameDropdown.empty();
+        descriptionDropdown.empty();
+
+        roleNameDropdown.append(
+            $('<option>', {
+                value: '',
+                text: 'Select Role Name'
+            })
+        );
+
+        descriptionDropdown.append(
+            $('<option>', {
+                value: '',
+                text: 'Select Description'
+            })
+        );
+
+        rolesData.forEach(function (role) {
 
             roleNameDropdown.append(
                 $('<option>', {
-                    value: '',
-                    text: 'Select Role Name'
+                    value: role.iMid,
+                    text: role.sName || ''
                 })
             );
 
             descriptionDropdown.append(
                 $('<option>', {
-                    value: '',
-                    text: 'Select Description'
+                    value: role.iMid,
+                    text: role.sRemarks || ''
                 })
             );
+        });
+    }
 
-            rolesData.forEach(function (role) {
+    function addRole() {
 
-                roleNameDropdown.append(
-                    $('<option>', {
-                        value: role.iMid,
-                        text: role.sName || ''
-                    })
-                );
+        selectedRoleId = null;
 
-                descriptionDropdown.append(
-                    $('<option>', {
-                        value: role.iMid,
-                        text: role.sRemarks || ''
-                    })
-                );
-            });
-        }
+        // Hide dropdowns
+        $('#role-name-header').addClass('d-none');
+        $('#role-name-input').removeClass('d-none').val('');
+        $('#description-header').val('');
 
-            function addRole() {
+        // Show textboxes
+        $('#role-name-input').removeClass('d-none');
+        $('#description-input').removeClass('d-none');
 
-            selectedRoleId = null;
+        // Clear values
+        $('#role-name-input').val('');
+        $('#description-input').val('');
 
-            // Hide dropdowns
-            $('#role-name-header').addClass('d-none');
-            $('#description-header').addClass('d-none');
+        // Default Active
+        $('#active-header').prop('checked', true);
 
-            // Show textboxes
-            $('#role-name-input').removeClass('d-none');
-            $('#description-input').removeClass('d-none');
+        // Clear selection
+        $('.role-selector').prop('checked', false);
 
-            // Clear values
-            $('#role-name-input').val('');
-            $('#description-input').val('');
+        $('#selectedRoleName').text('New Role');
+        $('#selectedRoleBadge').text('0 Selected');
 
-            // Default Active
-            $('#active-header').prop('checked', true);
+        $('#accessRoleName').text('New Role');
+        $('#reportsRoleName').text('New Role');
+        $('#dashboardRoleName').text('New Role');
 
-            // Clear selection
-            $('.role-selector').prop('checked', false);
+        $('#role-name-input').focus();
+    }
 
-            $('#selectedRoleName').text('New Role');
-            $('#selectedRoleBadge').text('0 Selected');
-
-            $('#accessRoleName').text('New Role');
-            $('#reportsRoleName').text('New Role');
-            $('#dashboardRoleName').text('New Role');
-
-            $('#role-name-input').focus();
-        } */
-
-            function loadRoleDropdowns() {
-
-            const roleNameDropdown = $('#role-name-header');
-            const descriptionDropdown = $('#description-header');
-
-            roleNameDropdown.empty();
-            descriptionDropdown.empty();
-
-            roleNameDropdown.append(
-                $('<option>', {
-                    value: '',
-                    text: 'Select Role Name'
-                })
-            );
-
-            descriptionDropdown.append(
-                $('<option>', {
-                    value: '',
-                    text: 'Select Description'
-                })
-            );
-
-            rolesData.forEach(function (role) {
-
-                roleNameDropdown.append(
-                    $('<option>', {
-                        value: role.iMid,
-                        text: role.sName || ''
-                    })
-                );
-
-                descriptionDropdown.append(
-                    $('<option>', {
-                        value: role.iMid,
-                        text: role.sRemarks || ''
-                    })
-                );
-            });
-        }
-
-            function addRole() {
-
-            selectedRoleId = null;
-
-            // Hide dropdowns
-               $('#role-name-header').addClass('d-none');
-    $('#role-name-input').removeClass('d-none').val('');
-    $('#description-header').val('');
-
-            // Show textboxes
-            $('#role-name-input').removeClass('d-none');
-            $('#description-input').removeClass('d-none');
-
-            // Clear values
-            $('#role-name-input').val('');
-            $('#description-input').val('');
-
-            // Default Active
-            $('#active-header').prop('checked', true);
-
-            // Clear selection
-            $('.role-selector').prop('checked', false);
-
-            $('#selectedRoleName').text('New Role');
-            $('#selectedRoleBadge').text('0 Selected');
-
-            $('#accessRoleName').text('New Role');
-            $('#reportsRoleName').text('New Role');
-            $('#dashboardRoleName').text('New Role');
-
-            $('#role-name-input').focus();
-        }
-
-        /* =========================================================
-       ACCESS GRID
+    /* =========================================================
+    ACCESS GRID
     ========================================================= */
 
     function renderAccessGrid() {
@@ -2574,10 +2575,10 @@
         if (menus.length === 0) {
 
             container.html(`
-                <div class="text-center text-muted py-3">
-                    No menus available.
-                </div>
-            `);
+                    <div class="text-center text-muted py-3">
+                        No menus available.
+                    </div>
+                `);
 
             return;
         }
@@ -2686,12 +2687,12 @@
             */
 
             let row = `
-                <div class="access-grid-row">
+                    <div class="access-grid-row">
 
-                    <div class="access-menu-name">
-                        ${escapeHtml(menu.sName)}
-                    </div>
-            `;
+                        <div class="access-menu-name">
+                            ${escapeHtml(menu.sName)}
+                        </div>
+                `;
 
 
             /*
@@ -2699,19 +2700,19 @@
             */
 
             row += `
-                <div>
-                    <select class="access-select"
-                            data-menu-id="${menu.iId}"
-                            data-action="View"
-                            ${actionExists('View') ? '' : 'disabled'}>
+                    <div>
+                        <select class="access-select"
+                                data-menu-id="${menu.iId}"
+                                data-action="View"
+                                ${actionExists('View') ? '' : 'disabled'}>
 
-                        ${buildAccessOptions(
-                            getSavedValue('View')
-                        )}
+                            ${buildAccessOptions(
+                getSavedValue('View')
+            )}
 
-                    </select>
-                </div>
-            `;
+                        </select>
+                    </div>
+                `;
 
 
             /*
@@ -2719,19 +2720,19 @@
             */
 
             row += `
-                <div>
-                    <select class="access-select"
-                            data-menu-id="${menu.iId}"
-                            data-action="Add"
-                            ${actionExists('Add') ? '' : 'disabled'}>
+                    <div>
+                        <select class="access-select"
+                                data-menu-id="${menu.iId}"
+                                data-action="Add"
+                                ${actionExists('Add') ? '' : 'disabled'}>
 
-                        ${buildAccessOptions(
-                            getSavedValue('Add')
-                        )}
+                            ${buildAccessOptions(
+                getSavedValue('Add')
+            )}
 
-                    </select>
-                </div>
-            `;
+                        </select>
+                    </div>
+                `;
 
 
             /*
@@ -2739,19 +2740,19 @@
             */
 
             row += `
-                <div>
-                    <select class="access-select"
-                            data-menu-id="${menu.iId}"
-                            data-action="Edit"
-                            ${actionExists('Edit') ? '' : 'disabled'}>
+                    <div>
+                        <select class="access-select"
+                                data-menu-id="${menu.iId}"
+                                data-action="Edit"
+                                ${actionExists('Edit') ? '' : 'disabled'}>
 
-                        ${buildAccessOptions(
-                            getSavedValue('Edit')
-                        )}
+                            ${buildAccessOptions(
+                getSavedValue('Edit')
+            )}
 
-                    </select>
-                </div>
-            `;
+                        </select>
+                    </div>
+                `;
 
 
             /*
@@ -2759,24 +2760,24 @@
             */
 
             row += `
-                <div>
-                    <select class="access-select"
-                            data-menu-id="${menu.iId}"
-                            data-action="Delete"
-                            ${actionExists('Delete') ? '' : 'disabled'}>
+                    <div>
+                        <select class="access-select"
+                                data-menu-id="${menu.iId}"
+                                data-action="Delete"
+                                ${actionExists('Delete') ? '' : 'disabled'}>
 
-                        ${buildAccessOptions(
-                            getSavedValue('Delete')
-                        )}
+                            ${buildAccessOptions(
+                getSavedValue('Delete')
+            )}
 
-                    </select>
-                </div>
-            `;
+                        </select>
+                    </div>
+                `;
 
 
             row += `
-                </div>
-            `;
+                    </div>
+                `;
 
 
             container.append(row);
@@ -2786,86 +2787,86 @@
     }
 
 
-        /* =========================================================
-           ACCESS OPTIONS
-        ========================================================= */
+    /* =========================================================
+       ACCESS OPTIONS
+    ========================================================= */
 
-        function buildAccessOptions(selectedValue) {
+    function buildAccessOptions(selectedValue) {
 
-            return accessOptions.map(function (option) {
+        return accessOptions.map(function (option) {
 
-                return `
-                    <option value="${escapeHtml(option)}"
-                            ${option === selectedValue ? 'selected' : ''}>
+            return `
+                        <option value="${escapeHtml(option)}"
+                                ${option === selectedValue ? 'selected' : ''}>
 
-                        ${escapeHtml(option)}
+                            ${escapeHtml(option)}
 
-                    </option>
-                `;
+                        </option>
+                    `;
 
-            }).join('');
+        }).join('');
 
+    }
+
+
+    /* =========================================================
+       LOAD ALL PUBLIC
+    ========================================================= */
+
+    function loadAllPublicAccess() {
+
+        if (!selectedRoleId) {
+            alert('Please select a role first.');
+            return;
         }
 
-
-        /* =========================================================
-           LOAD ALL PUBLIC
-        ========================================================= */
-
-        function loadAllPublicAccess() {
-
-            if (!selectedRoleId) {
-                alert('Please select a role first.');
-                return;
-            }
-
-            if (!selectedModuleId) {
-                alert('Please select a module first.');
-                return;
-            }
-
-            $('#accessGridRows')
-                .find('.access-select')
-                .val('Public');
-
+        if (!selectedModuleId) {
+            alert('Please select a module first.');
+            return;
         }
 
+        $('#accessGridRows')
+            .find('.access-select')
+            .val('Public');
 
-        /* =========================================================
-           ACTION ICON
-        ========================================================= */
+    }
 
-        function getActionIcon(actionName) {
 
-            const name =
-                String(actionName).toLowerCase();
+    /* =========================================================
+       ACTION ICON
+    ========================================================= */
 
-            if (name.includes('read')) {
-                return '<i class="fas fa-eye text-primary mr-2"></i>';
-            }
+    function getActionIcon(actionName) {
 
-            if (name.includes('add')) {
-                return '<i class="fas fa-plus text-success mr-2"></i>';
-            }
+        const name =
+            String(actionName).toLowerCase();
 
-            if (name.includes('edit')) {
-                return '<i class="fas fa-edit text-info mr-2"></i>';
-            }
-
-            if (name.includes('delete')) {
-                return '<i class="fas fa-trash text-danger mr-2"></i>';
-            }
-
-            return '<i class="fas fa-key text-primary mr-2"></i>';
-
+        if (name.includes('read')) {
+            return '<i class="fas fa-eye text-primary mr-2"></i>';
         }
 
+        if (name.includes('add')) {
+            return '<i class="fas fa-plus text-success mr-2"></i>';
+        }
 
-        /* =========================================================
-           REPORTS
-        ========================================================= */
+        if (name.includes('edit')) {
+            return '<i class="fas fa-edit text-info mr-2"></i>';
+        }
 
-           function renderReports() {
+        if (name.includes('delete')) {
+            return '<i class="fas fa-trash text-danger mr-2"></i>';
+        }
+
+        return '<i class="fas fa-key text-primary mr-2"></i>';
+
+    }
+
+
+    /* =========================================================
+       REPORTS
+    ========================================================= */
+
+    function renderReports() {
 
         const tbody = $('#reportsTableBody');
         tbody.empty();
@@ -2875,17 +2876,17 @@
             const s = reportAccessState[r.iId] || {};
 
             tbody.append(`
-                <tr>
-                    <td class="select-column">
-                        <input type="checkbox" class="report-selector" data-id="${r.iId}" ${s.sel ? 'checked' : ''} />
-                    </td>
-                    <td class="report-name">${escapeHtml(r.sName)}</td>
-                    <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="full"   ${s.full   ? 'checked' : ''} /></td>
-                    <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="access" ${s.access ? 'checked' : ''} /></td>
-                    <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="export" ${s.export ? 'checked' : ''} /></td>
-                    <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="print"  ${s.print  ? 'checked' : ''} /></td>
-                </tr>
-            `);
+                    <tr>
+                        <td class="select-column">
+                            <input type="checkbox" class="report-selector" data-id="${r.iId}" ${s.sel ? 'checked' : ''} />
+                        </td>
+                        <td class="report-name">${escapeHtml(r.sName)}</td>
+                        <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="full"   ${s.full ? 'checked' : ''} /></td>
+                        <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="access" ${s.access ? 'checked' : ''} /></td>
+                        <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="export" ${s.export ? 'checked' : ''} /></td>
+                        <td class="check-cell"><input type="checkbox" class="report-flag" data-id="${r.iId}" data-field="print"  ${s.print ? 'checked' : ''} /></td>
+                    </tr>
+                `);
         });
 
         if (reportFormsData.length === 0) {
@@ -2894,24 +2895,24 @@
     }
 
 
-        /* =========================================================
-           DASHBOARDS
-        ========================================================= */
+    /* =========================================================
+       DASHBOARDS
+    ========================================================= */
 
-            function renderDashboards() {
+    function renderDashboards() {
 
         const tbody = $('#dashboardTableBody');
         tbody.empty();
 
         dashboardFormsData.forEach(function (d) {
             tbody.append(`
-                <tr>
-                    <td class="select-column">
-                        <input type="checkbox" class="dashboard-selector" data-id="${d.iId}" ${dashboardAccessState[d.iId] ? 'checked' : ''} />
-                    </td>
-                    <td class="dashboard-name">${escapeHtml(d.sName)}</td>
-                </tr>
-            `);
+                    <tr>
+                        <td class="select-column">
+                            <input type="checkbox" class="dashboard-selector" data-id="${d.iId}" ${dashboardAccessState[d.iId] ? 'checked' : ''} />
+                        </td>
+                        <td class="dashboard-name">${escapeHtml(d.sName)}</td>
+                    </tr>
+                `);
         });
 
         if (dashboardFormsData.length === 0) {
@@ -2937,44 +2938,44 @@
     });
 
 
-        /* =========================================================
-           MODULE TAB SCROLL
-        ========================================================= */
+    /* =========================================================
+       MODULE TAB SCROLL
+    ========================================================= */
 
-        function scrollModuleTabs(amount) {
+    function scrollModuleTabs(amount) {
 
-            const container =
-                document.getElementById('moduleTabs');
+        const container =
+            document.getElementById('moduleTabs');
 
-            if (!container) return;
+        if (!container) return;
 
-            container.scrollBy({
-                left: amount,
-                behavior: 'smooth'
-            });
+        container.scrollBy({
+            left: amount,
+            behavior: 'smooth'
+        });
 
-        }
-
-
-        /* =========================================================
-           ADD
-        ========================================================= */
-
-        function addRole() {
-
-            $('#roleId').val('');
-            $('#roleName').val('');
-            $('#roleDescription').val('');
-            $('#roleActive').prop('checked', true);
-
-            $('#roleModal').modal('show');
-
-        }
+    }
 
 
-        /* =========================================================
-           SAVE / EDIT
-        ========================================================= */
+    /* =========================================================
+       ADD
+    ========================================================= */
+
+    function addRole() {
+
+        $('#roleId').val('');
+        $('#roleName').val('');
+        $('#roleDescription').val('');
+        $('#roleActive').prop('checked', true);
+
+        $('#roleModal').modal('show');
+
+    }
+
+
+    /* =========================================================
+       SAVE / EDIT
+    ========================================================= */
 
     /*     function saveRole() {
 
@@ -3011,76 +3012,76 @@
 
         } */
 
-            function saveRole() {
+    function saveRole() {
 
-            const roleName = $('#role-name-input').val().trim();
-            const description = $('#description-input').val().trim();
-            const active = $('#active-header').is(':checked');
+        const roleName = $('#role-name-input').val().trim();
+        const description = $('#description-input').val().trim();
+        const active = $('#active-header').is(':checked');
 
-            if (!roleName) {
-                alert('Role Name is required.');
-                $('#role-name-input').focus();
-                return;
-            }
-
-            if (!description) {
-                alert('Description is required.');
-                $('#description-input').focus();
-                return;
-            }
-
-            // New role
-            if (selectedRoleId === null) {
-
-                const newRole = {
-                    iMid: 0,
-                    sName: roleName,
-                    sRemarks: description,
-                    bStatus: active
-                };
-
-                // Add to local data
-                rolesData.push(newRole);
-
-                // Reload table
-                renderRoles();
-
-                // Replace textboxes with dropdowns
-                $('#role-name-input').addClass('d-none');
-                $('#description-input').addClass('d-none');
-
-                $('#role-name-header').removeClass('d-none');
-                $('#description-header').removeClass('d-none');
-
-                // Reload dropdowns
-                loadRoleDropdowns();
-
-                // Select newly entered Role Name
-                $('#role-name-header').val(newRole.iMid);
-
-                // Select same role in Description
-                $('#description-header').val(newRole.iMid);
-
-                // Set selected role
-                selectedRoleId = newRole.iMid;
-
-                $('#selectedRoleName').text(roleName);
-                $('#selectedRoleBadge').text('1 Selected');
-
-                $('#accessRoleName').text(roleName);
-                $('#reportsRoleName').text(roleName);
-                $('#dashboardRoleName').text(roleName);
-
-                alert('Role saved successfully.');
-
-                return;
-            }
-
-            // Existing role update can be handled here later
+        if (!roleName) {
+            alert('Role Name is required.');
+            $('#role-name-input').focus();
+            return;
         }
 
+        if (!description) {
+            alert('Description is required.');
+            $('#description-input').focus();
+            return;
+        }
 
-                $(document).on('change', '#role-name-header', function () {
+        // New role
+        if (selectedRoleId === null) {
+
+            const newRole = {
+                iMid: 0,
+                sName: roleName,
+                sRemarks: description,
+                bStatus: active
+            };
+
+            // Add to local data
+            rolesData.push(newRole);
+
+            // Reload table
+            renderRoles();
+
+            // Replace textboxes with dropdowns
+            $('#role-name-input').addClass('d-none');
+            $('#description-input').addClass('d-none');
+
+            $('#role-name-header').removeClass('d-none');
+            $('#description-header').removeClass('d-none');
+
+            // Reload dropdowns
+            loadRoleDropdowns();
+
+            // Select newly entered Role Name
+            $('#role-name-header').val(newRole.iMid);
+
+            // Select same role in Description
+            $('#description-header').val(newRole.iMid);
+
+            // Set selected role
+            selectedRoleId = newRole.iMid;
+
+            $('#selectedRoleName').text(roleName);
+            $('#selectedRoleBadge').text('1 Selected');
+
+            $('#accessRoleName').text(roleName);
+            $('#reportsRoleName').text(roleName);
+            $('#dashboardRoleName').text(roleName);
+
+            alert('Role saved successfully.');
+
+            return;
+        }
+
+        // Existing role update can be handled here later
+    }
+
+
+    $(document).on('change', '#role-name-header', function () {
 
         const val = $(this).val();
 
@@ -3112,218 +3113,218 @@
 
         renderReports();
     });
-        /* =========================================================
-           SAVE MODAL
-        ========================================================= */
+    /* =========================================================
+       SAVE MODAL
+    ========================================================= */
 
-        function saveRoleModal() {
+    function saveRoleModal() {
 
-            const id =
-                $('#roleId').val();
+        const id =
+            $('#roleId').val();
 
-            const name =
-                $('#roleName').val().trim();
+        const name =
+            $('#roleName').val().trim();
 
-            const description =
-                $('#roleDescription').val().trim();
+        const description =
+            $('#roleDescription').val().trim();
 
-            const active =
-                $('#roleActive').is(':checked');
-
-
-            if (!name) {
-
-                alert('Role name is required.');
-
-                return;
-            }
+        const active =
+            $('#roleActive').is(':checked');
 
 
-            if (!id) {
+        if (!name) {
 
-                const newId =
-                    rolesData.length > 0
-                        ? Math.max(
-                            ...rolesData.map(
-                                function (r) {
-                                    return Number(r.iId);
-                                }
-                            )
-                        ) + 1
-                        : 1;
+            alert('Role name is required.');
 
-
-                rolesData.push({
-
-                    iId: newId,
-                    sName: name,
-                    sDescription: description,
-                    bStatus: active ? 1 : 0
-
-                });
-
-
-                selectedRoleId = newId;
-
-            }
-            else {
-
-                const role =
-                    rolesData.find(function (item) {
-
-                        return Number(item.iId)
-                            === Number(id);
-
-                    });
-
-
-                if (role) {
-
-                    role.sName = name;
-                    role.sDescription = description;
-                    role.bStatus = active ? 1 : 0;
-
-                }
-
-            }
-
-
-            renderRoles();
-
-            selectRole(selectedRoleId);
-
-            $('#roleModal').modal('hide');
-
+            return;
         }
 
 
-        /* =========================================================
-           CLONE
-        ========================================================= */
+        if (!id) {
 
-        function cloneRole() {
+            const newId =
+                rolesData.length > 0
+                    ? Math.max(
+                        ...rolesData.map(
+                            function (r) {
+                                return Number(r.iId);
+                            }
+                        )
+                    ) + 1
+                    : 1;
 
-            if (!selectedRoleId) {
 
-                alert('Please select a role to clone.');
+            rolesData.push({
 
-                return;
-            }
+                iId: newId,
+                sName: name,
+                sDescription: description,
+                bStatus: active ? 1 : 0
 
+            });
+
+
+            selectedRoleId = newId;
+
+        }
+        else {
 
             const role =
                 rolesData.find(function (item) {
 
                     return Number(item.iId)
-                        === Number(selectedRoleId);
+                        === Number(id);
 
                 });
 
 
-            if (!role) return;
+            if (role) {
 
+                role.sName = name;
+                role.sDescription = description;
+                role.bStatus = active ? 1 : 0;
 
-            $('#roleId').val('');
-
-            $('#roleName').val(
-                role.sName + ' Copy'
-            );
-
-            $('#roleDescription').val(
-                role.sDescription
-            );
-
-            $('#roleActive').prop(
-                'checked',
-                true
-            );
-
-
-            $('#roleModal').modal('show');
-
-        }
-
-
-        /* =========================================================
-           DELETE
-        ========================================================= */
-
-        function deleteRole() {
-
-            if (!selectedRoleId) {
-
-                alert('Please select a role.');
-
-                return;
             }
 
-
-            const role =
-                rolesData.find(function (item) {
-
-                    return Number(item.iId)
-                        === Number(selectedRoleId);
-
-                });
-
-
-            if (!role) return;
-
-
-            if (!confirm(
-                'Are you sure you want to delete "' +
-                role.sName +
-                '"?'
-            )) {
-                return;
-            }
-
-
-            rolesData =
-                rolesData.filter(function (item) {
-
-                    return Number(item.iId)
-                        !== Number(selectedRoleId);
-
-                });
-
-
-            selectedRoleId = null;
-
-            renderRoles();
-
-            $('#selectedRoleName')
-                .text('No Role Selected');
-
-            $('#selectedRoleBadge')
-                .text('0 Selected');
-
-            $('#accessRoleName')
-                .text('Select a Role');
-
-            $('#reportsRoleName')
-                .text('Select a Role');
-
-            $('#dashboardRoleName')
-                .text('Select a Role');
-
         }
 
 
-        /* =========================================================
-           HTML ESCAPE
-        ========================================================= */
+        renderRoles();
 
-        function escapeHtml(value) {
+        selectRole(selectedRoleId);
 
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
+        $('#roleModal').modal('hide');
 
+    }
+
+
+    /* =========================================================
+       CLONE
+    ========================================================= */
+
+    function cloneRole() {
+
+        if (!selectedRoleId) {
+
+            alert('Please select a role to clone.');
+
+            return;
         }
+
+
+        const role =
+            rolesData.find(function (item) {
+
+                return Number(item.iId)
+                    === Number(selectedRoleId);
+
+            });
+
+
+        if (!role) return;
+
+
+        $('#roleId').val('');
+
+        $('#roleName').val(
+            role.sName + ' Copy'
+        );
+
+        $('#roleDescription').val(
+            role.sDescription
+        );
+
+        $('#roleActive').prop(
+            'checked',
+            true
+        );
+
+
+        $('#roleModal').modal('show');
+
+    }
+
+
+    /* =========================================================
+       DELETE
+    ========================================================= */
+
+    function deleteRole() {
+
+        if (!selectedRoleId) {
+
+            alert('Please select a role.');
+
+            return;
+        }
+
+
+        const role =
+            rolesData.find(function (item) {
+
+                return Number(item.iId)
+                    === Number(selectedRoleId);
+
+            });
+
+
+        if (!role) return;
+
+
+        if (!confirm(
+            'Are you sure you want to delete "' +
+            role.sName +
+            '"?'
+        )) {
+            return;
+        }
+
+
+        rolesData =
+            rolesData.filter(function (item) {
+
+                return Number(item.iId)
+                    !== Number(selectedRoleId);
+
+            });
+
+
+        selectedRoleId = null;
+
+        renderRoles();
+
+        $('#selectedRoleName')
+            .text('No Role Selected');
+
+        $('#selectedRoleBadge')
+            .text('0 Selected');
+
+        $('#accessRoleName')
+            .text('Select a Role');
+
+        $('#reportsRoleName')
+            .text('Select a Role');
+
+        $('#dashboardRoleName')
+            .text('Select a Role');
+
+    }
+
+
+    /* =========================================================
+       HTML ESCAPE
+    ========================================================= */
+
+    function escapeHtml(value) {
+
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+
+    }
 </script>
 
 <script>
@@ -3465,9 +3466,9 @@
             const s = roleAccessState[menuId];
             access.push({
                 menuId: Number(menuId),
-                read:   accessCode(s.View),
-                add:    accessCode(s.Add),
-                edit:   accessCode(s.Edit),
+                read: accessCode(s.View),
+                add: accessCode(s.Add),
+                edit: accessCode(s.Edit),
                 delete: accessCode(s.Delete)
             });
         });
@@ -3479,10 +3480,10 @@
             if (!s || !s.sel) return;
             reports.push({
                 menuId: Number(id),
-                full:   s.full   ? 1 : 0,
+                full: s.full ? 1 : 0,
                 access: s.access ? 1 : 0,
                 export: s.export ? 1 : 0,
-                print:  s.print  ? 1 : 0
+                print: s.print ? 1 : 0
             });
         });
 
@@ -3576,9 +3577,9 @@
         roleAccessState = {};
         (d.access || []).forEach(function (a) {
             roleAccessState[a.menuId] = {
-                View:   accessOptions[a.read]   || 'No Access',
-                Add:    accessOptions[a.add]    || 'No Access',
-                Edit:   accessOptions[a.edit]   || 'No Access',
+                View: accessOptions[a.read] || 'No Access',
+                Add: accessOptions[a.add] || 'No Access',
+                Edit: accessOptions[a.edit] || 'No Access',
                 Delete: accessOptions[a.delete] || 'No Access'
             };
         });
@@ -3587,11 +3588,11 @@
         reportAccessState = {};
         (d.reports || []).forEach(function (r) {
             reportAccessState[r.menuId] = {
-                sel:    true,
-                full:   Number(r.full)   === 1,
+                sel: true,
+                full: Number(r.full) === 1,
                 access: Number(r.access) === 1,
                 export: Number(r.export) === 1,
-                print:  Number(r.print)  === 1
+                print: Number(r.print) === 1
             };
         });
 
@@ -3632,17 +3633,17 @@
             const st = (typeof s === 'object') ? s : {};   // ignore old true/false values
 
             tbody.append(`
-                <tr>
-                    <td class="select-column">
-                        <input type="checkbox" class="dash-selector" data-id="${d.iId}" ${st.sel ? 'checked' : ''} />
-                    </td>
-                    <td class="dashboard-name">${escapeHtml(d.sName)}</td>
-                    <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="full"   ${st.full   ? 'checked' : ''} /></td>
-                    <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="access" ${st.access ? 'checked' : ''} /></td>
-                    <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="export" ${st.export ? 'checked' : ''} /></td>
-                    <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="print"  ${st.print  ? 'checked' : ''} /></td>
-                </tr>
-            `);
+                    <tr>
+                        <td class="select-column">
+                            <input type="checkbox" class="dash-selector" data-id="${d.iId}" ${st.sel ? 'checked' : ''} />
+                        </td>
+                        <td class="dashboard-name">${escapeHtml(d.sName)}</td>
+                        <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="full"   ${st.full ? 'checked' : ''} /></td>
+                        <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="access" ${st.access ? 'checked' : ''} /></td>
+                        <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="export" ${st.export ? 'checked' : ''} /></td>
+                        <td class="check-cell"><input type="checkbox" class="dash-flag" data-id="${d.iId}" data-field="print"  ${st.print ? 'checked' : ''} /></td>
+                    </tr>
+                `);
         });
 
         if (dashboardFormsData.length === 0) {
@@ -3675,11 +3676,11 @@
         dashboardAccessState = {};
         (d.dashboards || []).forEach(function (r) {
             dashboardAccessState[r.menuId] = {
-                sel:    true,
-                full:   Number(r.full)   === 1,
+                sel: true,
+                full: Number(r.full) === 1,
                 access: Number(r.access) === 1,
                 export: Number(r.export) === 1,
-                print:  Number(r.print)  === 1
+                print: Number(r.print) === 1
             };
         });
 
@@ -3700,10 +3701,10 @@
 
             payload.dashboards.push({
                 menuId: Number(id),
-                full:   s.full   ? 1 : 0,
+                full: s.full ? 1 : 0,
                 access: s.access ? 1 : 0,
                 export: s.export ? 1 : 0,
-                print:  s.print  ? 1 : 0
+                print: s.print ? 1 : 0
             });
         });
 
@@ -3758,10 +3759,10 @@
 
             payload.dashboards.push({
                 menuId: Number(id),
-                full:   s.full   ? 1 : 0,
+                full: s.full ? 1 : 0,
                 access: s.access ? 1 : 0,
                 export: s.export ? 1 : 0,
-                print:  s.print  ? 1 : 0
+                print: s.print ? 1 : 0
             });
         });
 
@@ -3789,22 +3790,22 @@
         }
 
         /* 1. take a copy of everything currently on screen */
-        const currentName   = $('#role-name-header option:selected').text().trim();
-        const currentDesc   = $('#description-header').val().trim();
+        const currentName = $('#role-name-header option:selected').text().trim();
+        const currentDesc = $('#description-header').val().trim();
         const currentActive = $('#active-header').is(':checked');
 
-        const savedProfiles   = new Set(Array.from(checkedProfileIds));
-        const savedAccess     = JSON.parse(JSON.stringify(roleAccessState));
-        const savedReports    = JSON.parse(JSON.stringify(reportAccessState));
+        const savedProfiles = new Set(Array.from(checkedProfileIds));
+        const savedAccess = JSON.parse(JSON.stringify(roleAccessState));
+        const savedReports = JSON.parse(JSON.stringify(reportAccessState));
         const savedDashboards = JSON.parse(JSON.stringify(dashboardAccessState));
 
         /* 2. switch to Add mode (this clears all tabs) */
         addRole();
 
         /* 3. put the copied data back */
-        checkedProfileIds    = savedProfiles;
-        roleAccessState      = savedAccess;
-        reportAccessState    = savedReports;
+        checkedProfileIds = savedProfiles;
+        roleAccessState = savedAccess;
+        reportAccessState = savedReports;
         dashboardAccessState = savedDashboards;
 
         $('#role-name-input').val(currentName + ' - Copy').focus().select();
@@ -3825,28 +3826,28 @@
     }
 
     /* ---------- DELETE ---------- */
-     let roleDeleteId = null;
+    let roleDeleteId = null;
 
-     function deleteRole() {
+    function deleteRole() {
 
-         if (roleIsNew) {
-             alert('Finish or cancel the new role first.');
-             return;
-         }
+        if (roleIsNew) {
+            alert('Finish or cancel the new role first.');
+            return;
+        }
 
-         const v = $('#role-name-header').val();
-         if (v === '' || v === null) {
-             alert('Please select a role before deleting.');
-             return;
-         }
+        const v = $('#role-name-header').val();
+        if (v === '' || v === null) {
+            alert('Please select a role before deleting.');
+            return;
+        }
 
-         roleDeleteId = Number(v);
-         const roleName = $('#role-name-header option:selected').text().trim();
+        roleDeleteId = Number(v);
+        const roleName = $('#role-name-header option:selected').text().trim();
 
-         $('#roleDeleteMessage').text('Are you sure you want to delete the role "' + roleName + '"? This cannot be undone.');
-         $('#roleDeleteModal').modal('show');          // red confirmation popup
-     }
-     /* "Delete" button inside the red popup */
+        $('#roleDeleteMessage').text('Are you sure you want to delete the role "' + roleName + '"? This cannot be undone.');
+        $('#roleDeleteModal').modal('show');          // red confirmation popup
+    }
+    /* "Delete" button inside the red popup */
     $(document).on('click', '#roleDeleteConfirmBtn', function () {
 
         if (roleDeleteId === null) return;
@@ -3921,10 +3922,10 @@
 
             const row = {
                 menuId: id,
-                full:   flag('full'),
+                full: flag('full'),
                 access: flag('access'),
                 export: flag('export'),
-                print:  flag('print')
+                print: flag('print')
             };
 
             if (sel.is(':checked') || row.full || row.access || row.export || row.print) {
@@ -3941,10 +3942,10 @@
             if (s.sel || s.full || s.access || s.export || s.print) {
                 list.push({
                     menuId: Number(id),
-                    full:   s.full   ? 1 : 0,
+                    full: s.full ? 1 : 0,
                     access: s.access ? 1 : 0,
                     export: s.export ? 1 : 0,
-                    print:  s.print  ? 1 : 0
+                    print: s.print ? 1 : 0
                 });
             }
         });
@@ -3979,10 +3980,10 @@
 
             const row = {
                 menuId: Number(sel.data('id')),
-                full:   has('full'),
+                full: has('full'),
                 access: has('access'),
                 export: has('export'),
-                print:  has('print')
+                print: has('print')
             };
 
             if (sel.is(':checked') || row.full || row.access || row.export || row.print) {
@@ -4024,9 +4025,9 @@
             const s = roleAccessState[menuId];
             access.push({
                 menuId: Number(menuId),
-                read:   accessCode(s.View),
-                add:    accessCode(s.Add),
-                edit:   accessCode(s.Edit),
+                read: accessCode(s.View),
+                add: accessCode(s.Add),
+                edit: accessCode(s.Edit),
                 delete: accessCode(s.Delete)
             });
         });
@@ -4038,10 +4039,10 @@
             if (!s || !s.sel) return;
             reports.push({
                 menuId: Number(id),
-                full:   s.full   ? 1 : 0,
+                full: s.full ? 1 : 0,
                 access: s.access ? 1 : 0,
                 export: s.export ? 1 : 0,
-                print:  s.print  ? 1 : 0
+                print: s.print ? 1 : 0
             });
         });
 
@@ -4071,27 +4072,27 @@
             credentials: 'same-origin',
             body: JSON.stringify(request)
         })
-        .then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.json();
-        })
-               .then(function (response) {
+            .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(function (response) {
 
-            if (!(response && response.success)) {
-                alert((response && response.message) || 'Unable to save role.');
-                return;
-            }
+                if (!(response && response.success)) {
+                    alert((response && response.message) || 'Unable to save role.');
+                    return;
+                }
 
-            // dropdown comes back straight away, with the saved role selected
-            showRoleDropdownMode();
-            refreshRoleDropdown(response.roleId);
+                // dropdown comes back straight away, with the saved role selected
+                showRoleDropdownMode();
+                refreshRoleDropdown(response.roleId);
 
-            showSuccess('Saved Successfully!', 'Role saved successfully.');
-        })
-        .catch(function (err) {
-            console.error('SaveRole failed:', err);
-            alert('Error while saving role: ' + err.message);
-        });
+                showSuccess('Saved Successfully!', 'Role saved successfully.');
+            })
+            .catch(function (err) {
+                console.error('SaveRole failed:', err);
+                alert('Error while saving role: ' + err.message);
+            });
     }
 
 </script>
@@ -4107,7 +4108,7 @@
 
         if (!$(this).is(':checked')) return;
 
-        const id  = $(this).data('id');
+        const id = $(this).data('id');
         const row = $(this).closest('tr');
 
         row.find('.report-selector').prop('checked', true);
@@ -4125,7 +4126,7 @@
         reportAccessState[id] = reportAccessState[id] || {};
         reportAccessState[id].sel = false;
         reportAccessState[id].full = reportAccessState[id].access =
-        reportAccessState[id].export = reportAccessState[id].print = false;
+            reportAccessState[id].export = reportAccessState[id].print = false;
 
         $(this).closest('tr').find('.report-flag').prop('checked', false);
     });
@@ -4144,10 +4145,10 @@
             }.bind(this);
 
             const s = {
-                full:   flag('full'),
+                full: flag('full'),
                 access: flag('access'),
                 export: flag('export'),
-                print:  flag('print')
+                print: flag('print')
             };
             s.sel = sel.is(':checked') || s.full || s.access || s.export || s.print;
 
@@ -4284,7 +4285,7 @@
         $('#accessGridRows .access-select').each(function () {
             const menuId = Number($(this).data('menu-id'));
             const action = String($(this).data('action'));
-            const val    = $(this).val();
+            const val = $(this).val();
 
             if (!roleAccessState[menuId]) roleAccessState[menuId] = {};
             if (val) roleAccessState[menuId][action] = val;
@@ -4327,7 +4328,7 @@
 
             const menuId = Number($(this).data('menu-id'));
             const action = String($(this).data('action'));
-            const val    = $(this).val();
+            const val = $(this).val();
 
             if (!val) return;
 
@@ -4363,7 +4364,7 @@
 
         $('#accessGridRows .access-select').each(function () {
 
-            const st     = roleAccessState[Number($(this).data('menu-id'))];
+            const st = roleAccessState[Number($(this).data('menu-id'))];
             const action = String($(this).data('action'));
 
             if (st && st[action] !== undefined && $(this).val() !== st[action]) {
@@ -4595,30 +4596,30 @@
             credentials: 'same-origin',
             body: JSON.stringify({ roleId: idToUnpost })
         })
-        .then(function (res) {
-            if (!res.ok) throw new Error('Server error ' + res.status);
-            return res.json();
-        })
-        .then(function (result) {
-            $('#roleUnpostModal').one('hidden.bs.modal', function () {
-                if (result.success) {
-                    $('#roleUnpostedText').text(result.message || 'Role unposted successfully.');
-                    $('#roleUnpostedModal').modal('show');
-                } else {
-                    showRedMessage(result.message || 'Unable to unpost.');
-                }
-            }).modal('hide');
-        })
-        .catch(function (err) {
-            console.error(err);
-            $('#roleUnpostModal').one('hidden.bs.modal', function () {
-                showRedMessage('Unable to unpost. Please try again.');
-            }).modal('hide');
-        })
-        .finally(function () {
-            btn.disabled = false;
-            roleUnpostId = null;
-        });
+            .then(function (res) {
+                if (!res.ok) throw new Error('Server error ' + res.status);
+                return res.json();
+            })
+            .then(function (result) {
+                $('#roleUnpostModal').one('hidden.bs.modal', function () {
+                    if (result.success) {
+                        $('#roleUnpostedText').text(result.message || 'Role unposted successfully.');
+                        $('#roleUnpostedModal').modal('show');
+                    } else {
+                        showRedMessage(result.message || 'Unable to unpost.');
+                    }
+                }).modal('hide');
+            })
+            .catch(function (err) {
+                console.error(err);
+                $('#roleUnpostModal').one('hidden.bs.modal', function () {
+                    showRedMessage('Unable to unpost. Please try again.');
+                }).modal('hide');
+            })
+            .finally(function () {
+                btn.disabled = false;
+                roleUnpostId = null;
+            });
     });
 
     /* after the green Unpost popup closes: reload the screen */

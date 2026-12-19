@@ -1,0 +1,588 @@
+
+/* =========================================
+   COMMON ATTACHMENT GRID
+========================================= */
+
+.attachment-component {
+    width: 100%;
+    color: #5a5c69;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    border: 1px solid #e3e6f0;
+    border-radius: 5px;
+    background: #fff;
+}
+
+    .attachment-component.shadow {
+        box-shadow: 0 .15rem 1.25rem rgba(58, 59, 69, .10) !important;
+    }
+
+.attachment-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+    .attachment-section-header h6 {
+        margin: 0;
+        color: #4e73df;
+        font-size: .9rem;
+        font-weight: 800;
+    }
+
+.attachment-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+    .attachment-header-actions .btn {
+        padding: 5px 9px;
+        line-height: 1.3;
+        border-radius: 4px;
+        font-size: .8rem;
+        font-weight: 700;
+        box-shadow: 0 .1rem .3rem rgba(0, 0, 0, .08);
+    }
+
+.attachment-file-limits-button {
+    background: linear-gradient(120deg, #7028e4, #4338ca);
+    color: #fff;
+    border: none;
+}
+
+    .attachment-file-limits-button:hover {
+        background: linear-gradient(120deg, #5b21b6, #3730a3);
+        color: #fff;
+    }
+
+.attachment-component .card-body {
+    padding: 14px;
+}
+
+.attachment-help {
+    display: block;
+    margin-top: 5px;
+    color: #858796;
+    font-size: .78rem;
+}
+
+/* =========================================
+   ATTACHMENT TABLE
+========================================= */
+
+.attachment-table {
+    min-width: 1250px;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+    .attachment-table thead th {
+        background: #4e73df;
+        color: #fff;
+        border-color: #3d5cbe;
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .attachment-table tbody td {
+        color: #5a5c69;
+        font-size: .8rem;
+        vertical-align: middle;
+    }
+
+    .attachment-table .form-control {
+        min-width: 120px;
+        min-height: 35px;
+        font-size: .8rem;
+        border: 1px solid #d1d3e2;
+        border-radius: .35rem;
+    }
+
+        .attachment-table .form-control:focus {
+            border-color: #bac8f3;
+            box-shadow: 0 0 0 .2rem rgba(78, 115, 223, .15);
+        }
+
+/* Show button */
+
+.attachment-show-button {
+    white-space: nowrap;
+}
+
+/* =========================================
+   FILE INPUT AND CLEAR BUTTON
+========================================= */
+
+.attachment-file-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+    .attachment-file-wrapper input[type="file"] {
+        flex: 0 1 auto;
+        min-width: 190px;
+        max-width: 220px;
+        font-size: .75rem;
+    }
+
+.attachment-clear-file {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+    .attachment-clear-file:hover {
+        color: #b02a37;
+    }
+
+.attachment-file-name {
+    display: block;
+    margin-top: 3px;
+    color: #858796;
+    font-size: .75rem;
+    overflow-wrap: anywhere;
+}
+
+.attachment-file-error {
+    display: block;
+    color: #dc3545;
+    font-size: .72rem;
+}
+
+/* =========================================
+   CHECKBOX AND DATE
+========================================= */
+
+.attachment-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.attachment-date-cell {
+    min-width: 180px;
+}
+
+.attachment-date-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .attachment-date-control input[type="date"] {
+        min-width: 130px;
+    }
+
+/* =========================================
+   DELETE ROW
+========================================= */
+
+.attachment-delete-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background-color: #dc3545;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .attachment-delete-button:hover {
+        background-color: #bb2d3b;
+        color: #fff;
+    }
+
+.attachment-action-cell {
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* =========================================
+   VALIDATION
+========================================= */
+
+.attachment-required {
+    border-color: #dc3545 !important;
+    background: #fffafa !important;
+}
+
+.attachment-validation-message {
+    margin-top: 12px;
+    padding: 11px 13px;
+    background: #fff0f1;
+    border-left: 4px solid #dc3545;
+    border-radius: 5px;
+    color: #b02a37;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+    .attachment-validation-message[hidden] {
+        display: none;
+    }
+
+/* =========================================
+   FILE RESTRICTIONS MODAL
+========================================= */
+
+.attachment-modal-content {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.attachment-modal-header {
+    background: linear-gradient(120deg, #7028e4, #4338ca, #312e81);
+    color: #fff;
+    padding: 18px 22px;
+    border-bottom: none;
+}
+
+    .attachment-modal-header .modal-title {
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: .3px;
+    }
+
+    .attachment-modal-header small {
+        color: rgba(255,255,255,.8);
+        font-size: .75rem;
+    }
+
+    .attachment-modal-header .close {
+        opacity: .9;
+        text-shadow: none;
+        font-size: 1.6rem;
+    }
+
+.attachment-modal-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-right: 13px;
+}
+
+.attachment-modal-description {
+    color: #6e707e;
+    font-size: .85rem;
+    margin-bottom: 17px;
+}
+
+.attachment-limits-table {
+    margin-bottom: 15px;
+    border: 1px solid #e3e6f0;
+}
+
+    .attachment-limits-table thead th {
+        background: #f0edff;
+        color: #5635bb;
+        border-color: #e3ddff;
+        font-size: .72rem;
+        font-weight: 800;
+        white-space: nowrap;
+        text-transform: uppercase;
+    }
+
+    .attachment-limits-table tbody td {
+        color: #5a5c69;
+        font-size: .8rem;
+        vertical-align: middle;
+    }
+
+    .attachment-limits-table tbody tr:hover {
+        background: #f8f6ff;
+    }
+
+.attachment-file-size-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #eee9ff;
+    color: #5936c2;
+    font-size: .75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.attachment-modal-note {
+    background: #f3f0ff;
+    border-left: 3px solid #7045dc;
+    color: #62528b;
+    padding: 11px 13px;
+    border-radius: 5px;
+    font-size: .77rem;
+}
+
+    .attachment-modal-note i {
+        color: #7045dc;
+        margin-right: 5px;
+    }
+
+.attachment-modal-error {
+    padding: 11px 13px;
+    background: #fff0f1;
+    border-left: 4px solid #dc3545;
+    border-radius: 5px;
+    color: #b02a37;
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.attachment-modal-footer {
+    border-top: 1px solid #e3e6f0;
+    padding: 12px 20px;
+}
+
+.attachment-modal-close {
+    background: linear-gradient(120deg, #7028e4, #4338ca);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 22px;
+    font-size: .8rem;
+    font-weight: 800;
+    min-width: 100px;
+}
+
+    .attachment-modal-close:hover {
+        background: linear-gradient(120deg, #5b21b6, #3730a3);
+        color: #fff;
+    }
+
+.attachment-file-wrapper {
+    position: relative;
+}
+
+.attachment-file-remove-button {
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 4px 7px;
+    font-size: 1rem;
+}
+
+    .attachment-file-remove-button:hover {
+        color: #a71d2a;
+    }
+
+    .attachment-file-remove-button[hidden] {
+        display: none;
+    }
+
+@media (max-width: 768px) {
+    .attachment-section-header {
+        align-items: flex-start;
+    }
+
+    .attachment-header-actions {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ATTACHMENT GRID - DISCIPLINARY ACTION STYLE
+========================================== */
+
+/* Attachment type dropdown */
+.attachment-component .attachment-type-select {
+    width: 100%;
+    min-width: 150px;
+    height: 34px;
+    padding: 5px 32px 5px 12px;
+    border: 1px solid #d6d9df;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #555;
+    font-size: 14px;
+    font-family: inherit;
+    box-shadow: none;
+}
+
+    .attachment-component .attachment-type-select:focus {
+        border-color: #5275dc;
+        box-shadow: 0 0 0 2px rgba(82, 117, 220, .12);
+        outline: none;
+    }
+
+/* File upload - chooser and remove icon on one line */
+.attachment-component .attachment-file-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 220px;
+}
+
+.attachment-component .attachment-file-input {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 34px;
+    padding: 4px 7px;
+    border: 1px solid #d6d9df;
+    border-radius: 7px;
+    background: #fff;
+    color: #666;
+    font-size: 13px;
+}
+
+.attachment-component .attachment-file-remove-button {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #dc3545;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+    .attachment-component .attachment-file-remove-button:hover {
+        background: #fff0f1;
+        color: #bb2d3b;
+    }
+
+    .attachment-component .attachment-file-remove-button[hidden] {
+        display: none !important;
+    }
+
+/* Track Expiry checkbox centred */
+.attachment-component .attachment-checkbox-cell {
+    width: 100%;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.attachment-component .attachment-track-checkbox {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #5275dc;
+}
+
+/* Input sizing */
+.attachment-component .attachment-input {
+    height: 34px;
+    min-height: 34px;
+    min-width: 110px;
+    padding: 5px 9px;
+    font-size: 13px;
+    border: 1px solid #d6d9df;
+    border-radius: 7px;
+}
+
+/* Grid cell alignment */
+.attachment-component .attachment-table tbody td {
+    vertical-align: middle;
+    padding: 8px 10px;
+}
+
+/* File restriction size badges */
+.attachment-size-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #f0eaff;
+    color: #6040bd;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* File restrictions modal */
+.attachment-modal {
+    z-index: 10550;
+}
+
+.attachment-modal-dialog {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.attachment-modal-header {
+    background: linear-gradient(110deg, #7028e4, #3430a0);
+    color: #fff;
+    padding: 20px 24px;
+}
+
+    .attachment-modal-header h5,
+    .attachment-modal-header h5 i {
+        color: #fff;
+    }
+
+.attachment-modal-x {
+    color: #fff;
+}
+
+    .attachment-modal-x:hover {
+        color: #eee;
+    }
+
+.attachment-limits-table th {
+    background: #5275dc;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+}
+
+.attachment-modal-note {
+    background: #f3f0ff;
+    border-left: 4px solid #7045dc;
+    border-radius: 7px;
+}
+
+.attachment-modal-close {
+    background: linear-gradient(110deg, #7028e4, #4338ca);
+    border-radius: 7px;
+    padding: 10px 24px;
+}
+
+body.attachment-modal-open {
+    overflow: hidden;
+}

@@ -154,5 +154,9 @@ namespace HCMSys.Controllers
         {
             return View();
         }
+        public ActionResult AttachmentGridTest()
+        {
+            return View();
+        }
     }
 }

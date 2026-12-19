@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +39,19 @@ else
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// Shared attachment component assets and configuration.
+var attachmentConfigPath = Path.Combine(
+    app.Environment.ContentRootPath,
+    "CommonConfig",
+    "AttachmentConfig"
+);
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(attachmentConfigPath),
+    RequestPath = "/common-attachment"
+});
 app.UseSession();
 app.UseRouting();
 app.UseAuthentication(); // Important: Authentication before Authorization

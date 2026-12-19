@@ -1203,34 +1203,39 @@
 
                     cell.append(fileWrapper, fileName, errorMessage);
 
-                } else if (type === "dateToggle") {
-                    const dateField = header.dateField;
-                    const wrapper = document.createElement("div");
-
-                    wrapper.className = "da-date-control";
-
+                } else if (type === "checkbox") {
                     const checkbox = document.createElement("input");
+
                     checkbox.type = "checkbox";
                     checkbox.className = `da-${field}`;
                     checkbox.checked = item[field] === true;
 
-                    const date = document.createElement("input");
-                    date.type = "date";
-                    date.className = `form-control da-${dateField}`;
-                    date.value = item[dateField] || "";
-                    date.disabled = !checkbox.checked;
-
-                    checkbox.addEventListener("change", () => {
-                        date.disabled = !checkbox.checked;
-
-                        if (!checkbox.checked) {
-                            date.value = "";
-                        }
+                    checkbox.addEventListener("change", function () {
+                        daUpdateExpiryControls(row);
+                        daSyncAttachments();
                     });
 
-                    wrapper.append(checkbox, date);
+                    cell.className = "text-center align-middle";
+                    cell.appendChild(checkbox);
+
+                } else if (type === "date") {
+                    const date = document.createElement("input");
+
+                    date.type = "date";
+                    date.className = `form-control da-${field}`;
+                    date.value = item[field] || "";
+
+                    if (header.requiredWhen) {
+                        date.dataset.requiredWhen = header.requiredWhen.field;
+                        date.dataset.requiredValue = String(header.requiredWhen.value);
+                    }
+
+                    date.addEventListener("change", function () {
+                        daSyncAttachments();
+                    });
+
                     cell.className = "da-date-cell";
-                    cell.appendChild(wrapper);
+                    cell.appendChild(date);
                 }
 
                 row.appendChild(cell);
@@ -1263,19 +1268,27 @@
 
         function daUpdateExpiryControls(row) {
             const trackExpiry = row.querySelector(".da-trackExpiry");
-            const enabled = row.querySelector(".da-expiryDateEnabled");
-            const date = row.querySelector(".da-expiryDate");
+            const expiryDate = row.querySelector(".da-expiryDate");
 
-            if (!trackExpiry || !enabled || !date) return;
+            if (!trackExpiry || !expiryDate) return;
 
-            enabled.disabled = !trackExpiry.checked;
+            expiryDate.required = trackExpiry.checked;
+
+            expiryDate.classList.toggle(
+                "border-danger",
+                trackExpiry.checked && !expiryDate.value
+            );
 
             if (!trackExpiry.checked) {
-                enabled.checked = false;
-                date.value = "";
+                expiryDate.setCustomValidity("");
+                expiryDate.classList.remove("border-danger");
+            } else if (!expiryDate.value) {
+                expiryDate.setCustomValidity(
+                    "Expiry Date is required when Track Expiry is selected."
+                );
+            } else {
+                expiryDate.setCustomValidity("");
             }
-
-            date.disabled = !trackExpiry.checked || !enabled.checked;
         }
 
 
@@ -1324,12 +1337,9 @@
                             : (fileName?.textContent || "");
                         item.filePath = row.dataset.filePath || "";
 
-                    } else if (type === "dateToggle") {
-                        const checkbox = row.querySelector(`.da-${field}`);
-                        const date = row.querySelector(`.da-${header.dateField}`);
-
-                        item[field] = checkbox ? checkbox.checked : false;
-                        item[header.dateField] = date ? date.value : "";
+                    } else if (type === "date") {
+                        const input = row.querySelector(`.da-${field}`);
+                        item[field] = input ? input.value : "";
                     }
                 });
 

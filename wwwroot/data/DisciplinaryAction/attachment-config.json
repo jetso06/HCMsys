@@ -30,7 +30,7 @@
     },
     {
       "field": "trackExpiry",
-      "title": "TrackExpiry",
+      "title": "Track Expiry",
       "type": "checkbox"
     },
     {
@@ -39,16 +39,18 @@
       "type": "text"
     },
     {
-      "field": "issueDateEnabled",
+      "field": "issueDate",
       "title": "Issue Date",
-      "type": "dateToggle",
-      "dateField": "issueDate"
+      "type": "date"
     },
     {
-      "field": "expiryDateEnabled",
+      "field": "expiryDate",
       "title": "Expiry Date",
-      "type": "dateToggle",
-      "dateField": "expiryDate"
+      "type": "date",
+      "requiredWhen": {
+        "field": "trackExpiry",
+        "value": true
+      }
     }
   ],
   "fileRestrictions": {
@@ -57,7 +59,7 @@
       {
         "name": "PDF",
         "extensions": [ ".pdf" ],
-        "maxSizeMB": 5
+        "maxSizeMB": 4
       },
       {
         "name": "Word",

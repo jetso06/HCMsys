@@ -21,21 +21,13 @@
         <div id="mfaSections"></div>
     </form>
 
-    <div id="mfaAttachmentsCard" class="card shadow-sm mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-paperclip mr-2"></i><span id="mfaAttachmentTitle">Attachments</span></h6>
-            <button type="button" class="btn btn-primary btn-sm" id="mfaAddAttachment"><i class="fas fa-plus mr-1"></i>Add Attachment</button>
-        </div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered table-striped table-hover mfa-grid">
-                    <thead id="mfaAttachmentHead"></thead>
-                    <tbody id="mfaAttachmentBody"></tbody>
-                </table>
-            </div>
-            <small class="text-muted">Attachment metadata is stored in JSON. File names are recorded; physical file upload requires a separate upload endpoint.</small>
-        </div>
-    </div>
+    @{
+        ViewData["AttachmentGridId"] = "mfaCommonAttachmentGrid";
+        ViewData["AttachmentFieldName"] = "CommonAttachmentsJson";
+        ViewData["AttachmentFilesFieldName"] = "CommonAttachmentFiles";
+    }
+
+    <partial name="~/Views/Shared/Attachments/_AttachmentGrid.cshtml" />
 </div>
 
 <div class="modal fade" id="mfaConfirmModal" tabindex="-1" role="dialog" aria-hidden="true">
@@ -356,3 +348,13 @@ function confirmAction(message,callback){
 function showMessage(message,type){const el=document.getElementById('mfaMessage');el.className='alert alert-'+type;el.textContent=message;el.style.display='block';}
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
+@section Styles {
+    <link rel="stylesheet"
+          href="~/CommonConfig/AttachmentConfig/attachment-grid.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/CommonConfig/AttachmentConfig/attachment-grid.js"
+            asp-append-version="true"></script>
+}

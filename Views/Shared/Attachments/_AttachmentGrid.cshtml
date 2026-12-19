@@ -1,0 +1,133 @@
+@{
+    var gridId = ViewData["AttachmentGridId"] as string ?? "attachmentGrid";
+    var fieldName = ViewData["AttachmentFieldName"] as string ?? "AttachmentsJson";
+    var filesFieldName = ViewData["AttachmentFilesFieldName"] as string ?? "AttachmentFiles";
+}
+
+<div class="attachment-component card shadow mb-3"
+     id="@gridId"
+     data-config-url="@Url.Content("~/CommonConfig/Attachments/Configuration")"
+     data-files-field-name="@filesFieldName">
+
+    <div class="card-header attachment-section-header">
+        <h6>
+            <i class="fas fa-paperclip mr-2"></i>
+            Attachments
+        </h6>
+
+        <div class="attachment-header-actions">
+            <button type="button"
+                    class="btn attachment-file-limits-button btn-sm"
+                    data-attachment-action="show-limits">
+                <i class="fas fa-info-circle mr-1"></i>
+                File Restrictions
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary btn-sm"
+                    data-attachment-action="add">
+                <i class="fas fa-plus mr-1"></i>
+                Add Attachment
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover attachment-table">
+                <thead data-attachment-head></thead>
+                <tbody data-attachment-body></tbody>
+            </table>
+        </div>
+
+        <small class="text-muted attachment-help">
+            Add supporting documents and enter their details.
+        </small>
+
+        <input type="hidden"
+               name="@fieldName"
+               id="@(gridId + "_Json")"
+               data-attachment-json />
+
+        <div class="attachment-validation-message"
+             data-attachment-validation
+             role="alert"
+             aria-live="polite"
+             hidden>
+        </div>
+    </div>
+
+    <div class="modal fade attachment-modal"
+         id="@(gridId + "_FileLimitsModal")"
+         tabindex="-1"
+         role="dialog"
+         aria-hidden="true"
+         data-attachment-modal>
+
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content attachment-modal-content">
+
+                <div class="modal-header attachment-modal-header">
+                    <div class="d-flex align-items-center">
+                        <div class="attachment-modal-icon">
+                            <i class="fas fa-file-shield"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="modal-title">File Upload Restrictions</h5>
+                            <small>Supported formats and maximum file sizes</small>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                            class="close text-white"
+                            data-attachment-action="close-limits"
+                            aria-label="Close">
+                        <span>&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="attachment-modal-error"
+                         data-attachment-modal-error
+                         style="display:none;">
+                    </div>
+
+                    <p class="attachment-modal-description">
+                        Please ensure your attachment follows the permitted
+                        file formats and size limits.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="table attachment-limits-table">
+                            <thead>
+                                <tr>
+                                    <th>File Type</th>
+                                    <th>Allowed Extensions</th>
+                                    <th>Maximum Size</th>
+                                </tr>
+                            </thead>
+                            <tbody data-attachment-file-limits></tbody>
+                        </table>
+                    </div>
+
+                    <div class="attachment-modal-note">
+                        <i class="fas fa-info-circle"></i>
+                        Files exceeding these limits or using unsupported
+                        formats cannot be selected.
+                    </div>
+                </div>
+
+                <div class="modal-footer attachment-modal-footer">
+                    <button type="button"
+                            class="btn attachment-modal-close"
+                            data-attachment-action="close-limits">
+                        <i class="fas fa-times mr-1"></i>
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
