@@ -15,6 +15,34 @@
         "description": "Service Certificate",
         "icon": "fa-file-alt",
         "previewRoute": "/ReportCenter/Preview?id=ServiceConnect"
+      },
+      {
+        "id": "HRRequest",
+        "name": "HR Request",
+        "description": "HR Request Form",
+        "icon": "fa-file-alt",
+        "previewRoute": "/ReportCenter/Preview?id=HRRequest"
+      },
+      {
+        "id": "HRDisbursement",
+        "name": "HR Disbursement",
+        "description": "HR Disbursement Form",
+        "icon": "fa-file-invoice",
+        "previewRoute": "/ReportCenter/Preview?id=HRDisbursement"
+      },
+      {
+        "id": "HRReturn",
+        "name": "HR Return",
+        "description": "HR Return Form",
+        "icon": "fa-file-alt",
+        "previewRoute": "/ReportCenter/Preview?id=HRReturn"
+      },
+      {
+        "id": "HRDocIssue",
+        "name": "HR Document Issue",
+        "description": "HR Document Issue Form",
+        "icon": "fa-file-alt",
+        "previewRoute": "/ReportCenter/Preview?id=HRDocIssue"
       }
     ]
   }

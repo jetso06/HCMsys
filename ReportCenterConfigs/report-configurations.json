@@ -27,6 +27,46 @@
         "GenderPronoun"
       ],
       "dataSourceType": "Pending"
+    },
+    {
+      "id": "HRRequest",
+      "headerId": 121,
+      "rdlcFile": "hr_request.rdlc",
+      "storedProcedure": "dbo.sp_PrintHRRequest",
+      "dataSetName": "DataSet1",
+      "parameterName": "iHeaderId",
+      "databaseParameterName": "@iHeaderId",
+      "dataSourceType": "StoredProcedure"
+    },
+    {
+      "id": "HRDisbursement",
+      "headerId": 128,
+      "rdlcFile": "hr_disbursement.rdlc",
+      "storedProcedure": "dbo.sp_PrintHRDisbursement",
+      "dataSetName": "DataSet1",
+      "parameterName": "iHeaderId",
+      "databaseParameterName": "@iHeaderId",
+      "dataSourceType": "StoredProcedure"
+    },
+    {
+      "id": "HRReturn",
+      "headerId": 109,
+      "rdlcFile": "hr_return.rdlc",
+      "storedProcedure": "dbo.sp_PrintHRReturn",
+      "dataSetName": "DataSet1",
+      "parameterName": "iHeaderId",
+      "databaseParameterName": "@iHeaderId",
+      "dataSourceType": "StoredProcedure"
+    },
+    {
+      "id": "HRDocIssue",
+      "headerId": 129,
+      "rdlcFile": "hr_docissue.rdlc",
+      "storedProcedure": "dbo.sp_PrintHRDocIssue",
+      "dataSetName": "DataSet1",
+      "parameterName": "iHeaderId",
+      "databaseParameterName": "@iHeaderId",
+      "dataSourceType": "StoredProcedure"
     }
   ]
 }

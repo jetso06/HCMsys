@@ -893,6 +893,16 @@
         </div>
 
     </div>
+    <!-- COMMON ATTACHMENT GRID -->
+    <div id="accountsAttachmentTemplate" style="display:none;">
+        @{
+            ViewData["AttachmentGridId"] = "accountsMasterAttachmentGrid";
+            ViewData["AttachmentFieldName"] = "AccountsAttachmentsJson";
+            ViewData["AttachmentFilesFieldName"] = "AccountsAttachmentFiles";
+        }
+
+        <partial name="~/Views/Shared/Attachments/_AttachmentGrid.cshtml" />
+    </div>
 </div>
 
 
@@ -961,8 +971,7 @@
             {
                 id: 'attachments',
                 title: 'Attachments',
-                file: 'attachments.json',
-                type: 'grid'
+                type: 'attachment'
             }
 
         ];
@@ -1167,11 +1176,21 @@
             setActiveTab();
 
 
+            // COMMON ATTACHMENT TAB
+            // Do this before attempting to fetch a JSON file.
+            if (tab.type === 'attachment') {
+
+                detachCommonAttachmentGrid();
+
+                renderAttachmentTab();
+
+                return;
+            }
+
             try {
 
                 let data =
                     tabDataCache[tab.file];
-
 
                 if (!data) {
 
@@ -1183,7 +1202,6 @@
                             }
                         );
 
-
                     if (!response.ok) {
 
                         throw new Error(
@@ -1192,29 +1210,30 @@
 
                     }
 
-
                     data =
                         await response.json();
-
 
                     tabDataCache[tab.file] =
                         data;
 
                 }
 
+                // Preserve the common attachment component
+                // before replacing the current tab content.
+                detachCommonAttachmentGrid();
+
+                // Preserve the common attachment component
+                // before replacing the current tab content.
+                detachCommonAttachmentGrid();
 
                 if (
                     String(data.type || tab.type)
                         .toLowerCase() === 'grid'
                 ) {
-
                     renderGrid(data);
-
                 }
                 else {
-
                     renderForm(data);
-
                 }
 
             }
@@ -1679,10 +1698,59 @@
 
         }
 
+        /* =========================================================
+           COMMON ATTACHMENT GRID
+        ========================================================= */
+
+        function detachCommonAttachmentGrid() {
+
+            const grid = document.getElementById(
+                'accountsMasterAttachmentGrid'
+            );
+
+            const template = document.getElementById(
+                'accountsAttachmentTemplate'
+            );
+
+            if (grid && template && grid.parentElement !== template) {
+                template.appendChild(grid);
+            }
+        }
+
 
         /* =========================================================
-           GRID RENDERING
+           RENDER COMMON ATTACHMENT TAB
         ========================================================= */
+
+        function renderAttachmentTab() {
+
+            const grid = document.getElementById(
+                'accountsMasterAttachmentGrid'
+            );
+
+            $('#accountsContent').html(
+                '<div class="tab-heading">' +
+                '<i class="fas fa-paperclip"></i>' +
+                'Attachments' +
+                '</div>'
+            );
+
+            if (grid) {
+
+                $('#accountsContent').append(grid);
+
+            }
+            else {
+
+                $('#accountsContent').append(
+                    '<div class="alert alert-danger">' +
+                    'Common attachment grid could not be loaded.' +
+                    '</div>'
+                );
+
+            }
+
+        }
 
         /* =========================================================
    GRID RENDERING
@@ -2514,4 +2582,14 @@ function bindGridEvents() {
 
     })();
 
-</script>>
+</script>
+@section Styles {
+    <link rel="stylesheet"
+          href="~/CommonConfig/AttachmentConfig/attachment-grid.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/CommonConfig/AttachmentConfig/attachment-grid.js"
+            asp-append-version="true"></script>
+}

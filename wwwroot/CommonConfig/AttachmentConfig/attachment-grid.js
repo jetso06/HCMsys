@@ -961,6 +961,21 @@
         };
 
         container.attachmentSync = sync;
+
+        container.attachmentSetRows = function (records) {
+            if (!config) return false;
+
+            body.innerHTML = "";
+
+            if (Array.isArray(records) && records.length > 0) {
+                records.forEach(record => addRow(record));
+            } else {
+                addRow();
+            }
+
+            sync();
+            return true;
+        };
     }
 
     // --------------------------------------------------
@@ -1018,6 +1033,19 @@
                     container.attachmentSync();
                 }
             });
+        },
+
+        setRows: function (gridId, records) {
+            const container = document.getElementById(gridId);
+
+            if (
+                !container ||
+                typeof container.attachmentSetRows !== "function"
+            ) {
+                return false;
+            }
+
+            return container.attachmentSetRows(records);
         }
     };
 
