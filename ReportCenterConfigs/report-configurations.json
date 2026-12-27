@@ -2,9 +2,7 @@
   "reports": [
     {
       "id": "LoanRequest",
-      "headerId": 41,
       "rdlcFile": "loan_request.rdlc",
-      "storedProcedure": "dbo.sp_PrintLoanRequest",
       "dataSetName": "DataSet1",
       "parameterName": "iHeaderId",
       "databaseParameterName": "@iHeaderId",
